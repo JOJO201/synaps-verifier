@@ -1,0 +1,2674 @@
+{
+  "CAQ70368.1": {
+    "description": "conserved hypothetical protein, DUF337, Uncharacterized iron-regulated membrane protein [Cupriavidus taiwanensis LMG 19424]",
+    "protein_length": 397,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.639
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.893
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.66
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 1.0
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016020",
+        "GO_namespace": "cellular_component",
+        "GO_name": "membrane",
+        "GO_description": "A lipid bilayer along with all the proteins and protein complexes embedded in it and attached to it.",
+        "probability": 0.5568882822990417
+      }
+    ]
+  },
+  "SPC06240.1": {
+    "description": "conserved hypothetical protein, Alpha/Beta hydrolase family of unknown function, DUF1234 [Cupriavidus oxalaticus]",
+    "protein_length": 228,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.902
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901564",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organonitrogen compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organonitrogen compound.",
+        "probability": 0.542
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.689
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0006796",
+        "GO_namespace": "biological_process",
+        "GO_name": "phosphate-containing compound metabolic process",
+        "GO_description": "The chemical reactions and pathways involving the phosphate group, the anion or salt of any phosphoric acid.",
+        "probability": 0.672
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901576",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance biosynthetic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways resulting in the formation of an organic substance, any molecular entity containing carbon.",
+        "probability": 0.59
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.656
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.565
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005737",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytoplasm",
+        "GO_description": "The contents of a cell excluding the plasma membrane and nucleus, but including other subcellular structures.",
+        "probability": 0.553
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.941,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      },
+      {
+        "tool": "proteinfer",
+        "EC_ID": "3.-.-.-",
+        "EC_description": "Hydrolases.",
+        "probability": 0.58,
+        "GO_term": [
+          "GO:0016787"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.5719409584999084,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      }
+    ]
+  },
+  "WWQ29737.1": {
+    "description": "hypothetical uncharacterized conserved protein ucp030820 [Ralstonia solanacearum]",
+    "protein_length": 194,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.747
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.617
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005622",
+        "GO_namespace": "cellular_component",
+        "GO_name": "intracellular anatomical structure",
+        "GO_description": "A component of a cell contained within (but not including) the plasma membrane. In eukaryotes it includes the nucleus and cytoplasm.",
+        "probability": 0.567
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071944",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cell periphery",
+        "GO_description": "The broad region around and including the plasma membrane of a cell, encompassing the cell cortex (inside the cell), the plasma membrane, and any external encapsulating structures.",
+        "probability": 0.506
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.617
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.703
+      },
+      {
+        "tool": "proteinfer",
+        "EC_ID": "2.3.1.-",
+        "EC_description": "Transferases. Acyltransferases. Transferring groups other than amino-acyl groups.",
+        "probability": 0.6,
+        "GO_term": [
+          "GO:0016747"
+        ]
+      }
+    ]
+  },
+  "SPL91573.1": {
+    "description": "COG1683: Uncharacterized conserved protein / FIG143828: Hypothetical protein YbgA [[Actinomadura] parvosata subsp. kistnae]",
+    "protein_length": 326,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.89
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.728
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.729
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.945
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.8
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.54
+      }
+    ]
+  },
+  "CAI3049651.1": {
+    "description": "COG1683: Uncharacterized conserved protein / FIG143828: Hypothetical protein YbgA [Salmonella enterica subsp. enterica serovar Enteritidis]",
+    "protein_length": 319,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.847
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.555
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.605
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.569
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.533
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016491",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction, a reversible chemical reaction in which the oxidation state of an atom or atoms within a molecule is altered. One substrate acts as a hydrogen or electron donor and becomes oxidized, while the other acts as hydrogen or electron acceptor and becomes reduced.",
+        "probability": 0.614,
+        "EC_ID": "1.-.-.-",
+        "EC_name": "Oxidoreductases."
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0051536",
+        "GO_namespace": "molecular_function",
+        "GO_name": "iron-sulfur cluster binding",
+        "GO_description": "Binding to an iron-sulfur cluster, a combination of iron and sulfur atoms.",
+        "probability": 0.509
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.67
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.65
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0016491",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction, a reversible chemical reaction in which the oxidation state of an atom or atoms within a molecule is altered. One substrate acts as a hydrogen or electron donor and becomes oxidized, while the other acts as hydrogen or electron acceptor and becomes reduced.",
+        "probability": 0.65,
+        "EC_ID": "1.-.-.-",
+        "EC_name": "Oxidoreductases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0043657",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell",
+        "GO_description": "A cell within a host organism. Includes the host plasma membrane and any external encapsulating structures such as the host cell wall and cell envelope.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0044167",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell endoplasmic reticulum membrane",
+        "GO_description": "The lipid bilayer surrounding the host cell endoplasmic reticulum.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0042025",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell nucleus",
+        "GO_description": "A membrane-bounded organelle as it is found in the host cell in which chromosomes are housed and replicated. The host is defined as the larger of the organisms involved in a symbiotic interaction.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0019028",
+        "GO_namespace": "cellular_component",
+        "GO_name": "viral capsid",
+        "GO_description": "The protein coat that surrounds the infective nucleic acid in some virus particles. It comprises numerous regularly arranged subunits, or capsomeres.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005198",
+        "GO_namespace": "molecular_function",
+        "GO_name": "structural molecule activity",
+        "GO_description": "The action of a molecule that contributes to the structural integrity of a complex.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046718",
+        "GO_namespace": "biological_process",
+        "GO_name": "symbiont entry into host cell",
+        "GO_description": "The process by which a symbiont breaches the plasma membrane or cell envelope and enters the host cell. The process ends when the symbiont or its genome is released into the host cell.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0075732",
+        "GO_namespace": "biological_process",
+        "GO_name": "viral penetration into host nucleus",
+        "GO_description": "The crossing by the virus of the host nuclear membrane, either as naked viral genome or for small viruses as an intact capsid.",
+        "probability": 0.521612823009491
+      }
+    ]
+  },
+  "CAI3066316.1": {
+    "description": "COG1683: Uncharacterized conserved protein / FIG143828: Hypothetical protein YbgA [Salmonella enterica subsp. enterica serovar Enteritidis]",
+    "protein_length": 319,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.847
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.555
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.605
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.569
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.533
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016491",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction, a reversible chemical reaction in which the oxidation state of an atom or atoms within a molecule is altered. One substrate acts as a hydrogen or electron donor and becomes oxidized, while the other acts as hydrogen or electron acceptor and becomes reduced.",
+        "probability": 0.614,
+        "EC_ID": "1.-.-.-",
+        "EC_name": "Oxidoreductases."
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0051536",
+        "GO_namespace": "molecular_function",
+        "GO_name": "iron-sulfur cluster binding",
+        "GO_description": "Binding to an iron-sulfur cluster, a combination of iron and sulfur atoms.",
+        "probability": 0.509
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.67
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.65
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0016491",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction, a reversible chemical reaction in which the oxidation state of an atom or atoms within a molecule is altered. One substrate acts as a hydrogen or electron donor and becomes oxidized, while the other acts as hydrogen or electron acceptor and becomes reduced.",
+        "probability": 0.65,
+        "EC_ID": "1.-.-.-",
+        "EC_name": "Oxidoreductases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0043657",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell",
+        "GO_description": "A cell within a host organism. Includes the host plasma membrane and any external encapsulating structures such as the host cell wall and cell envelope.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0044167",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell endoplasmic reticulum membrane",
+        "GO_description": "The lipid bilayer surrounding the host cell endoplasmic reticulum.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0042025",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell nucleus",
+        "GO_description": "A membrane-bounded organelle as it is found in the host cell in which chromosomes are housed and replicated. The host is defined as the larger of the organisms involved in a symbiotic interaction.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0019028",
+        "GO_namespace": "cellular_component",
+        "GO_name": "viral capsid",
+        "GO_description": "The protein coat that surrounds the infective nucleic acid in some virus particles. It comprises numerous regularly arranged subunits, or capsomeres.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005198",
+        "GO_namespace": "molecular_function",
+        "GO_name": "structural molecule activity",
+        "GO_description": "The action of a molecule that contributes to the structural integrity of a complex.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046718",
+        "GO_namespace": "biological_process",
+        "GO_name": "symbiont entry into host cell",
+        "GO_description": "The process by which a symbiont breaches the plasma membrane or cell envelope and enters the host cell. The process ends when the symbiont or its genome is released into the host cell.",
+        "probability": 0.521612823009491
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0075732",
+        "GO_namespace": "biological_process",
+        "GO_name": "viral penetration into host nucleus",
+        "GO_description": "The crossing by the virus of the host nuclear membrane, either as naked viral genome or for small viruses as an intact capsid.",
+        "probability": 0.521612823009491
+      }
+    ]
+  },
+  "GAM14417.1": {
+    "description": "conserved hypothetical protein [pyrococcus horikoshii]/COG2102 predicted ATPases of PP-loop superfamily/IPR002761 Domain of unknown function DUF71 [Mesobacillus selenatarsenatis SF-1]",
+    "protein_length": 226,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.929
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901564",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organonitrogen compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organonitrogen compound.",
+        "probability": 0.624
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.718
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901576",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance biosynthetic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways resulting in the formation of an organic substance, any molecular entity containing carbon.",
+        "probability": 0.657
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.708
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.552
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.607
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016020",
+        "GO_namespace": "cellular_component",
+        "GO_name": "membrane",
+        "GO_description": "A lipid bilayer along with all the proteins and protein complexes embedded in it and attached to it.",
+        "probability": 0.782
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0043231",
+        "GO_namespace": "cellular_component",
+        "GO_name": "intracellular membrane-bounded organelle",
+        "GO_description": "Organized structure of distinctive morphology and function, bounded by a single or double lipid bilayer membrane and occurring within the cell. Includes the nucleus, mitochondria, plastids, vacuoles, and vesicles. Excludes the plasma membrane.",
+        "probability": 0.71
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.798
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016740",
+        "GO_namespace": "molecular_function",
+        "GO_name": "transferase activity",
+        "GO_description": "Catalysis of the transfer of a group, e.g. a methyl group, glycosyl group, acyl group, phosphorus-containing, or other groups, from one compound (generally regarded as the donor) to another compound (generally regarded as the acceptor). Transferase is the systematic name for any enzyme of EC class 2.",
+        "probability": 0.779,
+        "EC_ID": "2.-.-.-",
+        "EC_name": "Transferases."
+      },
+      {
+        "tool": "proteinfer",
+        "EC_ID": "6.3.-.-",
+        "EC_description": "Ligases. Forming carbon-nitrogen bonds.",
+        "probability": 0.8,
+        "GO_term": [
+          "GO:0016879"
+        ]
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005524",
+        "GO_namespace": "molecular_function",
+        "GO_name": "ATP binding",
+        "GO_description": "Binding to ATP, adenosine 5'-triphosphate, a universally important coenzyme and enzyme regulator.",
+        "probability": 0.8
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0097159",
+        "GO_namespace": "molecular_function",
+        "GO_name": "obsolete organic cyclic compound binding",
+        "GO_description": "OBSOLETE. Binding to an organic cyclic compound, any molecular entity that contains carbon arranged in a cyclic molecular structure.",
+        "probability": 0.8
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0008144",
+        "GO_namespace": "molecular_function",
+        "GO_name": "obsolete drug binding",
+        "GO_description": "OBSOLETE. Binding to a drug, a naturally occurring or synthetic substance, other than a nutrient, that, when administered or applied to an organism, affects the structure or functioning of the organism;typically used in the diagnosis, prevention, or treatment of disease.",
+        "probability": 0.78
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.68
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0016772",
+        "GO_namespace": "molecular_function",
+        "GO_name": "transferase activity, transferring phosphorus-containing groups",
+        "GO_description": "Catalysis of the transfer of a phosphorus-containing group from one compound (donor) to another (acceptor).",
+        "probability": 0.6,
+        "EC_ID": "2.7.-.-",
+        "EC_name": "Transferases. Transferring phosphorus-containing groups."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0017178",
+        "GO_namespace": "molecular_function",
+        "GO_name": "diphthine-ammonia ligase activity",
+        "GO_description": "Catalysis of the reaction: ATP + diphthine + NH4 = ADP + diphthamide + H+ + phosphate.",
+        "probability": 0.7799862027168274,
+        "EC_ID": "6.3.1.14",
+        "EC_name": "diphthine--ammonia ligase.",
+        "Rhea_ID": "19753",
+        "Rhea_description": ""
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0017183",
+        "GO_namespace": "biological_process",
+        "GO_name": "protein histidyl modification to diphthamide",
+        "GO_description": "The modification of peptidyl-histidine to 2'-(3-carboxamido-3-(trimethylammonio)propyl)-L-histidine, known as diphthamide, found in translation elongation factor EF-2. The process occurs in eukaryotes and archaea but not eubacteria.",
+        "probability": 0.7799862027168274
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005524",
+        "GO_namespace": "molecular_function",
+        "GO_name": "ATP binding",
+        "GO_description": "Binding to ATP, adenosine 5'-triphosphate, a universally important coenzyme and enzyme regulator.",
+        "probability": 0.563860297203064
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "6.3.1.14",
+        "EC_description": "diphthine--ammonia ligase.",
+        "probability": 0.563860297203064,
+        "Rhea_ID": [
+          "19753"
+        ],
+        "GO_term": [
+          "GO:0017178"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "6.3.1.14",
+        "EC_description": "diphthine--ammonia ligase.",
+        "probability": 0.5613841414451599,
+        "Rhea_ID": [
+          "19753"
+        ],
+        "GO_term": [
+          "GO:0017178"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "6.3.1.14",
+        "EC_description": "diphthine--ammonia ligase.",
+        "probability": 0.5592507123947144,
+        "Rhea_ID": [
+          "19753"
+        ],
+        "GO_term": [
+          "GO:0017178"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.5552250146865845
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "6.3.1.14",
+        "EC_description": "diphthine--ammonia ligase.",
+        "probability": 0.5552250146865845,
+        "Rhea_ID": [
+          "19753"
+        ],
+        "GO_term": [
+          "GO:0017178"
+        ]
+      }
+    ]
+  },
+  "CDG20170.1": {
+    "description": "conserved hypothetical protein (Uncharacterized protein ygbT) [Xenorhabdus poinarii G6]",
+    "protein_length": 290,
+    "predictions": [
+      {
+        "tool": "blast",
+        "GO_term": "GO:0005737",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytoplasm",
+        "GO_description": "The contents of a cell excluding the plasma membrane and nucleus, but including other subcellular structures.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0017108",
+        "GO_namespace": "molecular_function",
+        "GO_name": "5'-flap endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of a 5' flap structure in DNA, but not other DNA structures; processes the 5' ends of Okazaki fragments in lagging strand DNA synthesis.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0008821",
+        "GO_namespace": "molecular_function",
+        "GO_name": "crossover junction DNA endonuclease activity",
+        "GO_description": "Catalysis of the endonucleolytic cleavage at a junction such as a reciprocal single-stranded crossover between two homologous DNA duplexes (Holliday junction).",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0,
+        "EC_ID": "3.1.21.10",
+        "EC_name": "crossover junction endodeoxyribonuclease."
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0042803",
+        "GO_namespace": "molecular_function",
+        "GO_name": "protein homodimerization activity",
+        "GO_description": "Binding to an identical protein to form a homodimer.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0099048",
+        "GO_namespace": "biological_process",
+        "GO_name": "CRISPR-cas system",
+        "GO_description": "A defense response of that serves to clear host cells of foreign DNA and RNA. It has three distinct stage: acquisition of foreign DNA by integration into CRISPR loci in the host chromosome, CRISPR RNA (crRNA) biogenesis, and target interference. CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeat, which describes the nature of the loci.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0051607",
+        "GO_namespace": "biological_process",
+        "GO_name": "defense response to virus",
+        "GO_description": "Reactions triggered in response to the presence of a virus that act to protect the cell or organism.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0006281",
+        "GO_namespace": "biological_process",
+        "GO_name": "DNA repair",
+        "GO_description": "The process of restoring DNA after damage. Genomes are subject to damage by chemical and physical agents in the environment (e.g. UV and ionizing radiations, chemical mutagens, fungal and bacterial toxins, etc.) and by free radicals or alkylating agents endogenously generated in metabolism. DNA is also damaged because of errors during its replication. A variety of different DNA repair pathways have been reported that include direct reversal, base excision repair, nucleotide excision repair, photoreactivation, bypass, double-strand break repair pathway, and mismatch repair pathway.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "blast",
+        "GO_term": "GO:0043571",
+        "GO_namespace": "biological_process",
+        "GO_name": "maintenance of CRISPR repeat elements",
+        "GO_description": "Any process involved in sustaining CRISPR repeat clusters, including capture of new spacer elements, expansion or contraction of clusters, propagation of the leader sequence and repeat clusters within a genome, transfer of repeat clusters and CRISPR-associated (cas) genes to new genomes, transcription of the CRISPR repeat arrays into RNA and processing, and interaction of CRISPR/cas loci with the host genome. CRISPR (clustered regularly interspaced short palindromic repeat) elements are a family of sequence elements containing multiple direct repeats of 24-48 bp with weak dyad symmetry which are separated by regularly sized nonrepetitive spacer sequences.",
+        "pident": 76.897,
+        "qcovs": 100,
+        "evalue": 3.09e-165,
+        "bitscore": 463.0
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0005737",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytoplasm",
+        "GO_description": "The contents of a cell excluding the plasma membrane and nucleus, but including other subcellular structures.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0017108",
+        "GO_namespace": "molecular_function",
+        "GO_name": "5'-flap endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of a 5' flap structure in DNA, but not other DNA structures; processes the 5' ends of Okazaki fragments in lagging strand DNA synthesis.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0008821",
+        "GO_namespace": "molecular_function",
+        "GO_name": "crossover junction DNA endonuclease activity",
+        "GO_description": "Catalysis of the endonucleolytic cleavage at a junction such as a reciprocal single-stranded crossover between two homologous DNA duplexes (Holliday junction).",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38,
+        "EC_ID": "3.1.21.10",
+        "EC_name": "crossover junction endodeoxyribonuclease."
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0042803",
+        "GO_namespace": "molecular_function",
+        "GO_name": "protein homodimerization activity",
+        "GO_description": "Binding to an identical protein to form a homodimer.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0099048",
+        "GO_namespace": "biological_process",
+        "GO_name": "CRISPR-cas system",
+        "GO_description": "A defense response of that serves to clear host cells of foreign DNA and RNA. It has three distinct stage: acquisition of foreign DNA by integration into CRISPR loci in the host chromosome, CRISPR RNA (crRNA) biogenesis, and target interference. CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeat, which describes the nature of the loci.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0051607",
+        "GO_namespace": "biological_process",
+        "GO_name": "defense response to virus",
+        "GO_description": "Reactions triggered in response to the presence of a virus that act to protect the cell or organism.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0006281",
+        "GO_namespace": "biological_process",
+        "GO_name": "DNA repair",
+        "GO_description": "The process of restoring DNA after damage. Genomes are subject to damage by chemical and physical agents in the environment (e.g. UV and ionizing radiations, chemical mutagens, fungal and bacterial toxins, etc.) and by free radicals or alkylating agents endogenously generated in metabolism. DNA is also damaged because of errors during its replication. A variety of different DNA repair pathways have been reported that include direct reversal, base excision repair, nucleotide excision repair, photoreactivation, bypass, double-strand break repair pathway, and mismatch repair pathway.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0043571",
+        "GO_namespace": "biological_process",
+        "GO_name": "maintenance of CRISPR repeat elements",
+        "GO_description": "Any process involved in sustaining CRISPR repeat clusters, including capture of new spacer elements, expansion or contraction of clusters, propagation of the leader sequence and repeat clusters within a genome, transfer of repeat clusters and CRISPR-associated (cas) genes to new genomes, transcription of the CRISPR repeat arrays into RNA and processing, and interaction of CRISPR/cas loci with the host genome. CRISPR (clustered regularly interspaced short palindromic repeat) elements are a family of sequence elements containing multiple direct repeats of 24-48 bp with weak dyad symmetry which are separated by regularly sized nonrepetitive spacer sequences.",
+        "qtmscore": 0.9346,
+        "ttmscore": 0.89,
+        "bits": 1537,
+        "evalue": 1.137e-38
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.783
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.621
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0090304",
+        "GO_namespace": "biological_process",
+        "GO_name": "nucleic acid metabolic process",
+        "GO_description": "Any cellular metabolic process involving nucleic acids.",
+        "probability": 0.712
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.631
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.522
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016788",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity, acting on ester bonds",
+        "GO_description": "Catalysis of the hydrolysis of any ester bond.",
+        "probability": 0.683,
+        "EC_ID": "3.1.-.-",
+        "EC_name": "Hydrolases. Acting on ester bonds."
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0140097",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity, acting on DNA",
+        "GO_description": "Catalytic activity that acts to modify DNA.",
+        "probability": 0.636
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0140098",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity, acting on RNA",
+        "GO_description": "Catalytic activity that acts to modify RNA.",
+        "probability": 0.576
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0004519",
+        "GO_namespace": "molecular_function",
+        "GO_name": "endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of ester linkages within nucleic acids by creating internal breaks.",
+        "probability": 0.557
+      },
+      {
+        "tool": "proteinfer",
+        "EC_ID": "3.1.-.-",
+        "EC_description": "Hydrolases. Acting on ester bonds.",
+        "probability": 1.0,
+        "GO_term": [
+          "GO:0016788"
+        ]
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0016788",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity, acting on ester bonds",
+        "GO_description": "Catalysis of the hydrolysis of any ester bond.",
+        "probability": 1.0,
+        "EC_ID": "3.1.-.-",
+        "EC_name": "Hydrolases. Acting on ester bonds."
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0043571",
+        "GO_namespace": "biological_process",
+        "GO_name": "maintenance of CRISPR repeat elements",
+        "GO_description": "Any process involved in sustaining CRISPR repeat clusters, including capture of new spacer elements, expansion or contraction of clusters, propagation of the leader sequence and repeat clusters within a genome, transfer of repeat clusters and CRISPR-associated (cas) genes to new genomes, transcription of the CRISPR repeat arrays into RNA and processing, and interaction of CRISPR/cas loci with the host genome. CRISPR (clustered regularly interspaced short palindromic repeat) elements are a family of sequence elements containing multiple direct repeats of 24-48 bp with weak dyad symmetry which are separated by regularly sized nonrepetitive spacer sequences.",
+        "probability": 1.0
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "probability": 1.0
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0051704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete multi-organism process",
+        "GO_description": "OBSOLETE. A biological process which involves another organism of the same or different species.",
+        "probability": 1.0
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 1.0
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0098542",
+        "GO_namespace": "biological_process",
+        "GO_name": "defense response to other organism",
+        "GO_description": "Reactions triggered in response to the presence of another organism that act to protect the cell or organism from damage caused by that organism.",
+        "probability": 0.99
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.98
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0002252",
+        "GO_namespace": "biological_process",
+        "GO_name": "immune effector process",
+        "GO_description": "Any process of the immune system that executes a component of an immune response. An effector immune process takes place after its activation.",
+        "probability": 0.98
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0051607",
+        "GO_namespace": "biological_process",
+        "GO_name": "defense response to virus",
+        "GO_description": "Reactions triggered in response to the presence of a virus that act to protect the cell or organism.",
+        "probability": 0.96
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0097159",
+        "GO_namespace": "molecular_function",
+        "GO_name": "obsolete organic cyclic compound binding",
+        "GO_description": "OBSOLETE. Binding to an organic cyclic compound, any molecular entity that contains carbon arranged in a cyclic molecular structure.",
+        "probability": 0.94
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:1901363",
+        "GO_namespace": "molecular_function",
+        "GO_name": "heterocyclic compound binding",
+        "GO_description": "Binding to heterocyclic compound.",
+        "probability": 0.93
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.92
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0004520",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of ester linkages within deoxyribonucleic acid by creating internal breaks.",
+        "probability": 0.85
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0004521",
+        "GO_namespace": "molecular_function",
+        "GO_name": "RNA endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of ester linkages within ribonucleic acid by creating internal breaks.",
+        "probability": 0.77
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.8328705430030823
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0004520",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA endonuclease activity",
+        "GO_description": "Catalysis of the cleavage of ester linkages within deoxyribonucleic acid by creating internal breaks.",
+        "probability": 0.8328705430030823
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.8328705430030823,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "probability": 0.8328705430030823
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0051607",
+        "GO_namespace": "biological_process",
+        "GO_name": "defense response to virus",
+        "GO_description": "Reactions triggered in response to the presence of a virus that act to protect the cell or organism.",
+        "probability": 0.8328705430030823
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0043571",
+        "GO_namespace": "biological_process",
+        "GO_name": "maintenance of CRISPR repeat elements",
+        "GO_description": "Any process involved in sustaining CRISPR repeat clusters, including capture of new spacer elements, expansion or contraction of clusters, propagation of the leader sequence and repeat clusters within a genome, transfer of repeat clusters and CRISPR-associated (cas) genes to new genomes, transcription of the CRISPR repeat arrays into RNA and processing, and interaction of CRISPR/cas loci with the host genome. CRISPR (clustered regularly interspaced short palindromic repeat) elements are a family of sequence elements containing multiple direct repeats of 24-48 bp with weak dyad symmetry which are separated by regularly sized nonrepetitive spacer sequences.",
+        "probability": 0.8328705430030823
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0099048",
+        "GO_namespace": "biological_process",
+        "GO_name": "CRISPR-cas system",
+        "GO_description": "A defense response of that serves to clear host cells of foreign DNA and RNA. It has three distinct stage: acquisition of foreign DNA by integration into CRISPR loci in the host chromosome, CRISPR RNA (crRNA) biogenesis, and target interference. CRISPR stands for Clustered Regularly Interspaced Short Palindromic Repeat, which describes the nature of the loci.",
+        "probability": 0.809716522693634
+      }
+    ]
+  },
+  "CBJ52042.1": {
+    "description": "conserved protein of unknown function, hypothetical UPF0301 protein, DUF179 domain [Ralstonia solanacearum PSI07]",
+    "protein_length": 190,
+    "predictions": [
+      {
+        "tool": "blast",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "pident": 96.842,
+        "qcovs": 100,
+        "evalue": 2.96e-134,
+        "bitscore": 376.0
+      },
+      {
+        "tool": "foldseek",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "qtmscore": 0.9308,
+        "ttmscore": 0.9308,
+        "bits": 1277,
+        "evalue": 1.247e-35
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0043170",
+        "GO_namespace": "biological_process",
+        "GO_name": "macromolecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving macromolecules, any molecule of high relative molecular mass, the structure of which essentially comprises the multiple repetition of units derived, actually or conceptually, from molecules of low relative molecular mass.",
+        "probability": 0.671
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.738
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.68
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.63
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.563
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0140096",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity, acting on a protein",
+        "GO_description": "Catalytic activity that acts to modify a protein.",
+        "probability": 0.727
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.684,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.9974824786186218
+      }
+    ]
+  },
+  "CBJ50628.1": {
+    "description": "conserved protein of unknown function, putative uncharacterized stress-induced protein [Ralstonia solanacearum PSI07]",
+    "protein_length": 311,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.889
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901564",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organonitrogen compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organonitrogen compound.",
+        "probability": 0.623
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0019538",
+        "GO_namespace": "biological_process",
+        "GO_name": "protein metabolic process",
+        "GO_description": "The chemical reactions and pathways involving a protein. Includes protein modification.",
+        "probability": 0.621
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901576",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance biosynthetic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways resulting in the formation of an organic substance, any molecular entity containing carbon.",
+        "probability": 0.512
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.542
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.76
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005515",
+        "GO_namespace": "molecular_function",
+        "GO_name": "protein binding",
+        "GO_description": "Binding to a protein.",
+        "probability": 0.584
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005622",
+        "GO_namespace": "cellular_component",
+        "GO_name": "intracellular anatomical structure",
+        "GO_description": "A component of a cell contained within (but not including) the plasma membrane. In eukaryotes it includes the nucleus and cytoplasm.",
+        "probability": 0.55
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.51
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.7643351554870605
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016891",
+        "GO_namespace": "molecular_function",
+        "GO_name": "RNA endonuclease activity producing 5'-phosphomonoesters, hydrolytic mechanism",
+        "GO_description": "Catalysis of the hydrolysis of ester linkages within ribonucleic acids by creating internal breaks to yield 5'-phosphomonoesters.",
+        "probability": 0.7643351554870605,
+        "EC_ID": "3.1.26.-",
+        "EC_name": "Hydrolases. Acting on ester bonds. Endoribonucleases producing 5'-phosphomonoesters."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0006401",
+        "GO_namespace": "biological_process",
+        "GO_name": "RNA catabolic process",
+        "GO_description": "The chemical reactions and pathways resulting in the breakdown of RNA, ribonucleic acid, one of the two main type of nucleic acid, consisting of a long, unbranched macromolecule formed from ribonucleotides joined in 3',5'-phosphodiester linkage.",
+        "probability": 0.7643351554870605
+      }
+    ]
+  },
+  "CBJ50106.1": {
+    "description": "Conserved protein of unknown function, hypothetical barstar (ribonuclease inhibitor) [Ralstonia solanacearum PSI07]",
+    "protein_length": 198,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0050794",
+        "GO_namespace": "biological_process",
+        "GO_name": "regulation of cellular process",
+        "GO_description": "Any process that modulates the frequency, rate or extent of a cellular process, any of those that are carried out at the cellular level, but are not necessarily restricted to a single cell. For example, cell communication occurs among more than one cell, but occurs at the cellular level.",
+        "probability": 0.512
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0043170",
+        "GO_namespace": "biological_process",
+        "GO_name": "macromolecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving macromolecules, any molecule of high relative molecular mass, the structure of which essentially comprises the multiple repetition of units derived, actually or conceptually, from molecules of low relative molecular mass.",
+        "probability": 0.557
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.681
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.526
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016020",
+        "GO_namespace": "cellular_component",
+        "GO_name": "membrane",
+        "GO_description": "A lipid bilayer along with all the proteins and protein complexes embedded in it and attached to it.",
+        "probability": 0.601
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005737",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytoplasm",
+        "GO_description": "The contents of a cell excluding the plasma membrane and nucleus, but including other subcellular structures.",
+        "probability": 0.673
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005515",
+        "GO_namespace": "molecular_function",
+        "GO_name": "protein binding",
+        "GO_description": "Binding to a protein.",
+        "probability": 0.557
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0019029",
+        "GO_namespace": "cellular_component",
+        "GO_name": "helical viral capsid",
+        "GO_description": "The protein coat that surrounds the infective nucleic acid in some virus particles; the subunits are arranged to form a protein helix with the genetic material contained within. Tobacco mosaic virus has such a capsid structure.",
+        "probability": 0.6118273138999939
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:1990904",
+        "GO_namespace": "cellular_component",
+        "GO_name": "ribonucleoprotein complex",
+        "GO_description": "A macromolecular complex that contains both RNA and protein molecules.",
+        "probability": 0.5130541324615479
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005198",
+        "GO_namespace": "molecular_function",
+        "GO_name": "structural molecule activity",
+        "GO_description": "The action of a molecule that contributes to the structural integrity of a complex.",
+        "probability": 0.5130541324615479
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0006260",
+        "GO_namespace": "biological_process",
+        "GO_name": "DNA replication",
+        "GO_description": "The cellular metabolic process in which a cell duplicates one or more molecules of DNA. DNA replication begins when specific sequences, known as origins of replication, are recognized and bound by the origin recognition complex, and ends when the original DNA molecule has been completely duplicated and the copies topologically separated. The unit of replication usually corresponds to the genome of the cell, an organelle, or a virus. The template for replication can either be an existing DNA molecule or RNA.",
+        "probability": 0.5046780705451965
+      }
+    ]
+  },
+  "CBJ49630.2": {
+    "description": "putative uncharacterized bacteriophage protein of unknown function [Ralstonia solanacearum PSI07]",
+    "protein_length": 352,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.843
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.673
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071944",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cell periphery",
+        "GO_description": "The broad region around and including the plasma membrane of a cell, encompassing the cell cortex (inside the cell), the plasma membrane, and any external encapsulating structures.",
+        "probability": 0.587
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0140640",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity, acting on a nucleic acid",
+        "GO_description": "Catalytic activity that acts to modify a nucleic acid.",
+        "probability": 0.567
+      },
+      {
+        "tool": "proteinfer",
+        "EC_ID": "6.3.-.-",
+        "EC_description": "Ligases. Forming carbon-nitrogen bonds.",
+        "probability": 0.8,
+        "GO_term": [
+          "GO:0016879"
+        ]
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0097159",
+        "GO_namespace": "molecular_function",
+        "GO_name": "obsolete organic cyclic compound binding",
+        "GO_description": "OBSOLETE. Binding to an organic cyclic compound, any molecular entity that contains carbon arranged in a cyclic molecular structure.",
+        "probability": 1.0
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0006400",
+        "GO_namespace": "biological_process",
+        "GO_name": "tRNA modification",
+        "GO_description": "The covalent alteration of one or more nucleotides within a tRNA molecule to produce a tRNA molecule with a sequence that differs from that coded genetically.",
+        "probability": 0.81
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.8
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005524",
+        "GO_namespace": "molecular_function",
+        "GO_name": "ATP binding",
+        "GO_description": "Binding to ATP, adenosine 5'-triphosphate, a universally important coenzyme and enzyme regulator.",
+        "probability": 0.78
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0008144",
+        "GO_namespace": "molecular_function",
+        "GO_name": "obsolete drug binding",
+        "GO_description": "OBSOLETE. Binding to a drug, a naturally occurring or synthetic substance, other than a nutrient, that, when administered or applied to an organism, affects the structure or functioning of the organism;typically used in the diagnosis, prevention, or treatment of disease.",
+        "probability": 0.66
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.52
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016491",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction, a reversible chemical reaction in which the oxidation state of an atom or atoms within a molecule is altered. One substrate acts as a hydrogen or electron donor and becomes oxidized, while the other acts as hydrogen or electron acceptor and becomes reduced.",
+        "probability": 0.6209927797317505,
+        "EC_ID": "1.-.-.-",
+        "EC_name": "Oxidoreductases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005524",
+        "GO_namespace": "molecular_function",
+        "GO_name": "ATP binding",
+        "GO_description": "Binding to ATP, adenosine 5'-triphosphate, a universally important coenzyme and enzyme regulator.",
+        "probability": 0.5628373026847839
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0004781",
+        "GO_namespace": "molecular_function",
+        "GO_name": "sulfate adenylyltransferase (ATP) activity",
+        "GO_description": "Catalysis of the reaction: ATP + H+ + sulfate = adenosine 5'-phosphosulfate + diphosphate.",
+        "probability": 0.5628373026847839,
+        "EC_ID": "2.7.7.4",
+        "EC_name": "sulfate adenylyltransferase.",
+        "Rhea_ID": "18133",
+        "Rhea_description": ""
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0070814",
+        "GO_namespace": "biological_process",
+        "GO_name": "hydrogen sulfide biosynthetic process",
+        "GO_description": "The chemical reactions and pathways resulting in the formation of hydrogen sulfide, H2S.",
+        "probability": 0.5628373026847839
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0000103",
+        "GO_namespace": "biological_process",
+        "GO_name": "sulfate assimilation",
+        "GO_description": "The pathways by which inorganic sulfate is processed and incorporated into sulfated compounds.",
+        "probability": 0.5628373026847839
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "2.7.7.4",
+        "EC_description": "sulfate adenylyltransferase.",
+        "probability": 0.5628373026847839,
+        "Rhea_ID": [
+          "18133"
+        ],
+        "GO_term": [
+          "GO:0004781"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0017000",
+        "GO_namespace": "biological_process",
+        "GO_name": "antibiotic biosynthetic process",
+        "GO_description": "The chemical reactions and pathways resulting in the formation of an antibiotic, a substance produced by or derived from certain fungi, bacteria, and other organisms, that can destroy or inhibit the growth of other microorganisms.",
+        "probability": 0.5362096428871155
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "2.7.7.4",
+        "EC_description": "sulfate adenylyltransferase.",
+        "probability": 0.5362096428871155,
+        "Rhea_ID": [
+          "18133"
+        ],
+        "GO_term": [
+          "GO:0004781"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003968",
+        "GO_namespace": "molecular_function",
+        "GO_name": "RNA-directed RNA polymerase activity",
+        "GO_description": "Catalysis of the reaction: nucleoside triphosphate + RNA(n) = diphosphate + RNA(n+1); uses an RNA template, i.e. the catalysis of RNA-template-directed extension of the 3'-end of an RNA strand by one nucleotide at a time.",
+        "probability": 0.5170531868934631,
+        "EC_ID": "2.7.7.48",
+        "EC_name": "RNA-directed RNA polymerase."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003727",
+        "GO_namespace": "molecular_function",
+        "GO_name": "single-stranded RNA binding",
+        "GO_description": "Binding to single-stranded RNA.",
+        "probability": 0.5170531868934631
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "2.7.7.4",
+        "EC_description": "sulfate adenylyltransferase.",
+        "probability": 0.5092748403549194,
+        "Rhea_ID": [
+          "18133"
+        ],
+        "GO_term": [
+          "GO:0004781"
+        ]
+      }
+    ]
+  },
+  "CAQ69721.1": {
+    "description": "conserved hypothetical protein, Alpha/Beta hydrolase family of unknown function, DUF1234 [Cupriavidus taiwanensis LMG 19424]",
+    "protein_length": 223,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.883
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901564",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organonitrogen compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organonitrogen compound.",
+        "probability": 0.517
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.627
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0006796",
+        "GO_namespace": "biological_process",
+        "GO_name": "phosphate-containing compound metabolic process",
+        "GO_description": "The chemical reactions and pathways involving the phosphate group, the anion or salt of any phosphoric acid.",
+        "probability": 0.598
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901576",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance biosynthetic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways resulting in the formation of an organic substance, any molecular entity containing carbon.",
+        "probability": 0.565
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.639
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.563
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005737",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytoplasm",
+        "GO_description": "The contents of a cell excluding the plasma membrane and nucleus, but including other subcellular structures.",
+        "probability": 0.636
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.933,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.97
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.5052494406700134,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      }
+    ]
+  },
+  "CAQ69319.1": {
+    "description": "conserved hypothetical protein,DUF337; Uncharacterized iron-regulated membrane protein [Cupriavidus taiwanensis LMG 19424]",
+    "protein_length": 549,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0008152",
+        "GO_namespace": "biological_process",
+        "GO_name": "metabolic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism transforms chemical substances. This includes including anabolism (biosynthetic process) and catabolism (catabolic process). Metabolic processes includes the transformation of small molecules, as well  macromolecular processes such as DNA repair and replication, protein synthesis and degradation.",
+        "probability": 0.621
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.508
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.922
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.797
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.69
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0006810",
+        "GO_namespace": "biological_process",
+        "GO_name": "transport",
+        "GO_description": "The directed movement of substances (such as macromolecules, small molecules, ions) or cellular components (such as complexes and organelles) into, out of or within a cell, or between cells, or within a multicellular organism by means of some agent such as a transporter or a transporter complex, a pore or a motor protein.",
+        "probability": 0.67
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005576",
+        "GO_namespace": "cellular_component",
+        "GO_name": "extracellular region",
+        "GO_description": "The space external to the outermost structure of a cell. For cells without external protective or external encapsulating structures this refers to space outside of the plasma membrane. This term covers the host cell environment outside an intracellular parasite.",
+        "probability": 0.5353151559829712
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0044423",
+        "GO_namespace": "cellular_component",
+        "GO_name": "virion component",
+        "GO_description": "Any constituent part of a virion, a complete fully infectious extracellular virus particle.",
+        "probability": 0.5353151559829712
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0004181",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metallocarboxypeptidase activity",
+        "GO_description": "Catalysis of the hydrolysis of a single C-terminal amino acid residue from a polypeptide chain by a mechanism in which water acts as a nucleophile, one or two metal ions hold the water molecule in place, and charged amino acid side chains are ligands for the metal ions.",
+        "probability": 0.5353151559829712,
+        "EC_ID": "3.4.17.-",
+        "EC_name": "Hydrolases. Acting on peptide bonds (peptidases). Metallocarboxypeptidases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0006518",
+        "GO_namespace": "biological_process",
+        "GO_name": "peptide metabolic process",
+        "GO_description": "The chemical reactions and pathways involving peptides, compounds of two or more amino acids where the alpha carboxyl group of one is bound to the alpha amino group of another.",
+        "probability": 0.5353151559829712
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016485",
+        "GO_namespace": "biological_process",
+        "GO_name": "protein processing",
+        "GO_description": "Any protein maturation process achieved by the cleavage of a peptide bond or bonds within a protein. Protein maturation is the process leading to the attainment of the full functional capacity of a protein.",
+        "probability": 0.5353151559829712
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0070069",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytochrome complex",
+        "GO_description": "A protein complex in which at least one of the proteins is a cytochrome, i.e. a heme-containing protein involved in catalysis of redox reactions.",
+        "probability": 0.5152490735054016
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.5152490735054016
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0020037",
+        "GO_namespace": "molecular_function",
+        "GO_name": "heme binding",
+        "GO_description": "Binding to a heme, a compound composed of iron complexed in a porphyrin (tetrapyrrole) ring.",
+        "probability": 0.5152490735054016
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "probability": 0.5152490735054016
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016682",
+        "GO_namespace": "molecular_function",
+        "GO_name": "oxidoreductase activity, acting on diphenols and related substances as donors, oxygen as acceptor",
+        "GO_description": "Catalysis of an oxidation-reduction (redox) reaction in which a diphenol, or related compound, acts as a hydrogen or electron donor and reduces oxygen.",
+        "probability": 0.5152490735054016,
+        "EC_ID": "1.10.3.-",
+        "EC_name": "Oxidoreductases. Acting on diphenols and related substances as donors. With oxygen as acceptor."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0019646",
+        "GO_namespace": "biological_process",
+        "GO_name": "aerobic electron transport chain",
+        "GO_description": "A process in which a series of electron carriers operate together to transfer electrons from donors such as NADH and FADH2 to oxygen to generate a transmembrane electrochemical gradient.",
+        "probability": 0.5152490735054016
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0004129",
+        "GO_namespace": "molecular_function",
+        "GO_name": "cytochrome-c oxidase activity",
+        "GO_description": "Catalysis of the reaction: 4 Fe(II)-[cytochrome c] + O2 + 8 H+(in) = 4 Fe(III)-[cytochrome c] + 2 H2O + 4 H+(out).",
+        "probability": 0.5068050622940063,
+        "EC_ID": "7.1.1.9",
+        "EC_name": "cytochrome-c oxidase.",
+        "Rhea_ID": "11436",
+        "Rhea_description": ""
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "7.1.1.9",
+        "EC_description": "cytochrome-c oxidase.",
+        "probability": 0.5068050622940063,
+        "Rhea_ID": [
+          "11436"
+        ],
+        "GO_term": [
+          "GO:0004129"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "7.1.1.7",
+        "EC_description": "ubiquinol oxidase (electrogenic, proton-motive force generating).",
+        "probability": 0.5152490735054016,
+        "Rhea_ID": [
+          "40527"
+        ]
+      }
+    ]
+  },
+  "CAQ68916.1": {
+    "description": "conserved hypothetical protein; Uncharacterized stress-induced protein [Cupriavidus taiwanensis LMG 19424]",
+    "protein_length": 311,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.876
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901564",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organonitrogen compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organonitrogen compound.",
+        "probability": 0.591
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0019538",
+        "GO_namespace": "biological_process",
+        "GO_name": "protein metabolic process",
+        "GO_description": "The chemical reactions and pathways involving a protein. Includes protein modification.",
+        "probability": 0.599
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.687
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005515",
+        "GO_namespace": "molecular_function",
+        "GO_name": "protein binding",
+        "GO_description": "Binding to a protein.",
+        "probability": 0.653
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.51
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.7715440392494202
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016891",
+        "GO_namespace": "molecular_function",
+        "GO_name": "RNA endonuclease activity producing 5'-phosphomonoesters, hydrolytic mechanism",
+        "GO_description": "Catalysis of the hydrolysis of ester linkages within ribonucleic acids by creating internal breaks to yield 5'-phosphomonoesters.",
+        "probability": 0.7715440392494202,
+        "EC_ID": "3.1.26.-",
+        "EC_name": "Hydrolases. Acting on ester bonds. Endoribonucleases producing 5'-phosphomonoesters."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0006401",
+        "GO_namespace": "biological_process",
+        "GO_name": "RNA catabolic process",
+        "GO_description": "The chemical reactions and pathways resulting in the breakdown of RNA, ribonucleic acid, one of the two main type of nucleic acid, consisting of a long, unbranched macromolecule formed from ribonucleotides joined in 3',5'-phosphodiester linkage.",
+        "probability": 0.7715440392494202
+      }
+    ]
+  },
+  "WJN58646.1": {
+    "description": "Uncharacterized conserved protein /Hypothetical protein YbgA [Pseudomonas sp. SO81]",
+    "protein_length": 316,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.882
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.594
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.66
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.574
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.528
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.968
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.68
+      }
+    ]
+  },
+  "GBC56509.1": {
+    "description": "COG1683: uncharacterized conserved protein/FIG143828: hypothetical protein YbgA [Stutzerimonas stutzeri]",
+    "protein_length": 319,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.858
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.573
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.637
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044281",
+        "GO_namespace": "biological_process",
+        "GO_name": "small molecule metabolic process",
+        "GO_description": "The chemical reactions and pathways involving small molecules, any low molecular weight, monomeric, non-encoded molecule.",
+        "probability": 0.567
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005829",
+        "GO_namespace": "cellular_component",
+        "GO_name": "cytosol",
+        "GO_description": "The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.",
+        "probability": 0.568
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.975
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.65
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0043657",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell",
+        "GO_description": "A cell within a host organism. Includes the host plasma membrane and any external encapsulating structures such as the host cell wall and cell envelope.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0044167",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell endoplasmic reticulum membrane",
+        "GO_description": "The lipid bilayer surrounding the host cell endoplasmic reticulum.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0042025",
+        "GO_namespace": "cellular_component",
+        "GO_name": "host cell nucleus",
+        "GO_description": "A membrane-bounded organelle as it is found in the host cell in which chromosomes are housed and replicated. The host is defined as the larger of the organisms involved in a symbiotic interaction.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0019028",
+        "GO_namespace": "cellular_component",
+        "GO_name": "viral capsid",
+        "GO_description": "The protein coat that surrounds the infective nucleic acid in some virus particles. It comprises numerous regularly arranged subunits, or capsomeres.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0003677",
+        "GO_namespace": "molecular_function",
+        "GO_name": "DNA binding",
+        "GO_description": "Any molecular function by which a gene product interacts selectively and non-covalently with DNA (deoxyribonucleic acid).",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0005198",
+        "GO_namespace": "molecular_function",
+        "GO_name": "structural molecule activity",
+        "GO_description": "The action of a molecule that contributes to the structural integrity of a complex.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046718",
+        "GO_namespace": "biological_process",
+        "GO_name": "symbiont entry into host cell",
+        "GO_description": "The process by which a symbiont breaches the plasma membrane or cell envelope and enters the host cell. The process ends when the symbiont or its genome is released into the host cell.",
+        "probability": 0.5065515041351318
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0075732",
+        "GO_namespace": "biological_process",
+        "GO_name": "viral penetration into host nucleus",
+        "GO_description": "The crossing by the virus of the host nuclear membrane, either as naked viral genome or for small viruses as an intact capsid.",
+        "probability": 0.5065515041351318
+      }
+    ]
+  },
+  "SMP32156.1": {
+    "description": "uncharacterized phage protein (possible DNA packaging)/phage conserved hypothetical protein, phiE125 gp8 family [Shimia sagamensis]",
+    "protein_length": 97,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0098015",
+        "GO_namespace": "cellular_component",
+        "GO_name": "virus tail",
+        "GO_description": "Part of the virion that may be used to recognize, attach and inject the viral genome and accessory proteins into the host cell.",
+        "probability": 0.514
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0042802",
+        "GO_namespace": "molecular_function",
+        "GO_name": "identical protein binding",
+        "GO_description": "Binding to an identical protein or proteins.",
+        "probability": 0.571
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0098003",
+        "GO_namespace": "biological_process",
+        "GO_name": "viral tail assembly",
+        "GO_description": "The aggregation, arrangement and bonding together of a set of components to form a virus tail.",
+        "probability": 0.6593120098114014
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0075523",
+        "GO_namespace": "biological_process",
+        "GO_name": "viral translational frameshifting",
+        "GO_description": "A process which occurs during viral translation, which involves a translational recoding mechanism called programmed ribosomal frameshifting. This causes the ribosome to alter its reading of the mRNA to an a different open reading frame to produce alternate viral proteins.",
+        "probability": 0.6593120098114014
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0098021",
+        "GO_namespace": "cellular_component",
+        "GO_name": "viral capsid, decoration",
+        "GO_description": "Component of the virus capsid (head), located on the outer head surface. Involved in the stabilization of the head structure and usually non-essential.",
+        "probability": 0.6505665183067322
+      }
+    ]
+  },
+  "CAH9415495.1": {
+    "description": "SCE19A.19c, hypothetical protein, len: 114 aa; unknown function, probable CDS suggested by probable CDS suggested by GC frameplot, positional base preference and amino acid composition [Streptomyces globisporus]",
+    "protein_length": 141,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.601
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0009058",
+        "GO_namespace": "biological_process",
+        "GO_name": "biosynthetic process",
+        "GO_description": "A cellular process consisting of the biochemical pathways by which a living organism synthesizes chemical substances. This typically represents the energy-requiring part of metabolism in which simpler substances are transformed into more complex ones.",
+        "probability": 0.501
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016020",
+        "GO_namespace": "cellular_component",
+        "GO_name": "membrane",
+        "GO_description": "A lipid bilayer along with all the proteins and protein complexes embedded in it and attached to it.",
+        "probability": 0.501
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005488",
+        "GO_namespace": "molecular_function",
+        "GO_name": "binding",
+        "GO_description": "The selective, non-covalent, often stoichiometric, interaction of a molecule with one or more specific sites on another molecule.",
+        "probability": 0.655
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0003824",
+        "GO_namespace": "molecular_function",
+        "GO_name": "catalytic activity",
+        "GO_description": "Catalysis of a biochemical reaction at physiological temperatures. In biologically catalyzed reactions, the reactants are known as substrates, and the catalysts are naturally occurring macromolecular substances known as enzymes. Enzymes possess specific binding sites for substrates, and are usually composed wholly or largely of protein, but RNA that has catalytic activity (ribozyme) is often also regarded as enzymatic.",
+        "probability": 0.78
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0016787",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity",
+        "GO_description": "Catalysis of the hydrolysis of various bonds, e.g. C-O, C-N, C-C, phosphoric anhydride bonds, etc.",
+        "probability": 0.5478895902633667,
+        "EC_ID": "3.-.-.-",
+        "EC_name": "Hydrolases."
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0046872",
+        "GO_namespace": "molecular_function",
+        "GO_name": "metal ion binding",
+        "GO_description": "Binding to a metal ion.",
+        "probability": 0.5478895902633667
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0004540",
+        "GO_namespace": "molecular_function",
+        "GO_name": "RNA nuclease activity",
+        "GO_description": "Catalysis of the cleavage of phosphodiester bonds in chains of RNA.",
+        "probability": 0.5478895902633667
+      }
+    ]
+  },
+  "CAH9417562.1": {
+    "description": "SCI11.19, hypothetical protein, len: 166 aa; unknown function, probable CDS suggested by GC frameplot, positional base preference and amino acid composition. Overlaps the upstream CDS by 6 codons [Streptomyces globisporus]",
+    "protein_length": 169,
+    "predictions": [
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0071704",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving an organic substance, any molecular entity containing carbon.",
+        "probability": 0.885
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0044238",
+        "GO_namespace": "biological_process",
+        "GO_name": "primary metabolic process",
+        "GO_description": "The chemical reactions and pathways involving those compounds which are formed as a part of the normal anabolic and catabolic processes. These processes take place in most, if not all, cells of the organism.",
+        "probability": 0.618
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901576",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic substance biosynthetic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways resulting in the formation of an organic substance, any molecular entity containing carbon.",
+        "probability": 0.579
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:1901360",
+        "GO_namespace": "biological_process",
+        "GO_name": "obsolete organic cyclic compound metabolic process",
+        "GO_description": "OBSOLETE. The chemical reactions and pathways involving organic cyclic compound.",
+        "probability": 0.606
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0017000",
+        "GO_namespace": "biological_process",
+        "GO_name": "antibiotic biosynthetic process",
+        "GO_description": "The chemical reactions and pathways resulting in the formation of an antibiotic, a substance produced by or derived from certain fungi, bacteria, and other organisms, that can destroy or inhibit the growth of other microorganisms.",
+        "probability": 0.567
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0005886",
+        "GO_namespace": "cellular_component",
+        "GO_name": "plasma membrane",
+        "GO_description": "The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.",
+        "probability": 0.786
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0016788",
+        "GO_namespace": "molecular_function",
+        "GO_name": "hydrolase activity, acting on ester bonds",
+        "GO_description": "Catalysis of the hydrolysis of any ester bond.",
+        "probability": 0.727,
+        "EC_ID": "3.1.-.-",
+        "EC_name": "Hydrolases. Acting on ester bonds."
+      },
+      {
+        "tool": "deepgose",
+        "GO_term": "GO:0043169",
+        "GO_namespace": "molecular_function",
+        "GO_name": "cation binding",
+        "GO_description": "Binding to a cation, a charged atom or group of atoms with a net positive charge.",
+        "probability": 0.53
+      },
+      {
+        "tool": "proteinfer",
+        "GO_term": "GO:0005622",
+        "GO_namespace": "cellular_component",
+        "GO_name": "intracellular anatomical structure",
+        "GO_description": "A component of a cell contained within (but not including) the plasma membrane. In eukaryotes it includes the nucleus and cytoplasm.",
+        "probability": 0.55
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0000287",
+        "GO_namespace": "molecular_function",
+        "GO_name": "magnesium ion binding",
+        "GO_description": "Binding to a magnesium (Mg) ion.",
+        "probability": 0.5791262984275818
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0017110",
+        "GO_namespace": "molecular_function",
+        "GO_name": "nucleoside diphosphate phosphatase activity",
+        "GO_description": "Catalysis of the reaction: a nucleoside diphosphate + H2O = a nucleoside monophosphate + phosphate.",
+        "probability": 0.5791262984275818,
+        "EC_ID": "3.6.1.6",
+        "EC_name": "nucleoside diphosphate phosphatase.",
+        "Rhea_ID": "36799",
+        "Rhea_description": ""
+      },
+      {
+        "tool": "protrek",
+        "GO_term": "GO:0017111",
+        "GO_namespace": "molecular_function",
+        "GO_name": "ribonucleoside triphosphate phosphatase activity",
+        "GO_description": "Catalysis of the reaction: a ribonucleoside triphosphate + H2O = a ribonucleoside diphosphate + H+ + phosphate.",
+        "probability": 0.5791262984275818,
+        "EC_ID": "3.6.1.15",
+        "EC_name": "nucleoside-triphosphate phosphatase.",
+        "Rhea_ID": "23680; 64900; 65580",
+        "Rhea_description": "; ; "
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.6",
+        "EC_description": "nucleoside diphosphate phosphatase.",
+        "probability": 0.5791262984275818,
+        "Rhea_ID": [
+          "22156",
+          "35207",
+          "36799",
+          "61436",
+          "64876",
+          "64880"
+        ],
+        "GO_term": [
+          "GO:0017110"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.15",
+        "EC_description": "nucleoside-triphosphate phosphatase.",
+        "probability": 0.5791262984275818,
+        "Rhea_ID": [
+          "23680"
+        ],
+        "GO_term": [
+          "GO:0017111"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.6",
+        "EC_description": "nucleoside diphosphate phosphatase.",
+        "probability": 0.5584990382194519,
+        "Rhea_ID": [
+          "22156",
+          "35207",
+          "36799",
+          "61436",
+          "64876",
+          "64880"
+        ],
+        "GO_term": [
+          "GO:0017110"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.15",
+        "EC_description": "nucleoside-triphosphate phosphatase.",
+        "probability": 0.5584990382194519,
+        "Rhea_ID": [
+          "23680"
+        ],
+        "GO_term": [
+          "GO:0017111"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.6",
+        "EC_description": "nucleoside diphosphate phosphatase.",
+        "probability": 0.5559762716293335,
+        "Rhea_ID": [
+          "22156",
+          "35207",
+          "36799",
+          "61436",
+          "64876",
+          "64880"
+        ],
+        "GO_term": [
+          "GO:0017110"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.15",
+        "EC_description": "nucleoside-triphosphate phosphatase.",
+        "probability": 0.5559762716293335,
+        "Rhea_ID": [
+          "23680"
+        ],
+        "GO_term": [
+          "GO:0017111"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.6",
+        "EC_description": "nucleoside diphosphate phosphatase.",
+        "probability": 0.5554324388504028,
+        "Rhea_ID": [
+          "22156",
+          "35207",
+          "36799",
+          "61436",
+          "64876",
+          "64880"
+        ],
+        "GO_term": [
+          "GO:0017110"
+        ]
+      },
+      {
+        "tool": "protrek",
+        "EC_ID": "3.6.1.15",
+        "EC_description": "nucleoside-triphosphate phosphatase.",
+        "probability": 0.5554324388504028,
+        "Rhea_ID": [
+          "23680"
+        ],
+        "GO_term": [
+          "GO:0017111"
+        ]
+      }
+    ]
+  }
+}

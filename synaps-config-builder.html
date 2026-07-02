@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SYNAPS Config Builder</title>
+  <style>
+:root{
+  --ink:#102135; --muted:#5c6f84; --line:#d9e5ef; --panel:#ffffff; --soft:#eef7fb;
+  --accent:#18345f; --accent-2:#3b82c4; --accent-3:#12a594; --lilac:#6957c8;
+  --good:#13663d; --good-bg:#e9f8ef; --warn:#8b5b00; --warn-bg:#fff3dd; --bad:#8c2f24; --bad-bg:#fff1f0;
+  --shadow:0 18px 50px rgba(13,44,80,.10); --radius:24px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Avenir Next,Helvetica Neue,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0%,rgba(18,165,148,.18),transparent 34%),radial-gradient(circle at 92% 12%,rgba(105,87,200,.18),transparent 30%),linear-gradient(180deg,#edf7fb 0%,#fbfdff 100%);}
+.app{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:30px 0 44px}.hero,.panel,.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{padding:30px;margin-bottom:18px;display:grid;grid-template-columns:1fr 285px;gap:20px;align-items:stretch;position:relative;overflow:hidden}.hero:before{content:'';position:absolute;inset:auto -80px -120px auto;width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,rgba(18,165,148,.18),rgba(105,87,200,.16));}.hero>*{position:relative}.eyebrow{display:none}h1{margin:0 0 10px;font-size:clamp(2.1rem,5vw,4.4rem);letter-spacing:-.055em;line-height:.98}h2{margin:0 0 8px;font-size:1.45rem}h3{margin:0 0 8px}p{line-height:1.5}.subhead{max-width:820px;color:var(--muted);font-size:1.04rem}.status-card{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;display:grid;gap:12px;align-content:center}.status-row{display:flex;align-items:center;gap:10px}.dot{width:13px;height:13px;border-radius:50%;background:var(--bad);display:inline-block}.pill{display:inline-flex;gap:7px;align-items:center;width:max-content;border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:800;background:var(--soft);color:var(--accent)}code{background:#eef1f5;padding:.1em .34em;border-radius:5px}.top-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:20px}.steps{display:grid;gap:10px;align-content:start;position:sticky;top:18px}.step{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:14px;text-align:left;cursor:pointer;font-weight:800;box-shadow:0 10px 24px rgba(13,44,80,.05)}.step span{display:block;color:var(--muted);font-weight:650;font-size:.82rem;margin-top:3px}.step.active{border-color:var(--accent-2);background:linear-gradient(135deg,#eef7fb,#f4f0ff)}.step.done::after{content:'✓';float:right;color:var(--good)}.progress{height:9px;background:#dfe9f3;border-radius:999px;overflow:hidden;margin:14px 0}.progress > div{height:100%;background:linear-gradient(90deg,var(--accent-3),var(--accent-2),var(--lilac));width:25%;transition:width .2s ease}.panel{padding:24px}.screen{display:none}.screen.active{display:block}.intro{color:var(--muted);margin:.2rem 0 1rem}.field,.tool-card,.summary-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;margin:14px 0}.field:focus-within{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(46,111,178,.12)}.required label::after{content:' *';color:var(--bad)}label{font-weight:800;display:block;margin-bottom:6px}.help{color:var(--muted);margin:.25rem 0 .75rem;font-size:.94rem}input,select,textarea{width:100%;padding:12px;border:1px solid #b8c1ce;border-radius:11px;font-size:15px;background:#fff;color:var(--ink)}input.invalid{border-color:var(--bad);background:var(--bad-bg)}.micro{font-size:.82rem;color:var(--muted);margin-top:8px}.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.tool-card{margin:0;display:grid;gap:8px}.tool-card.enabled{border-color:#b7d5c1;background:linear-gradient(180deg,#fbfffc,#ffffff)}.tool-card.disabled{opacity:.72}.tool-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.badge{border-radius:999px;padding:4px 8px;font-size:.7rem;font-weight:850;text-transform:uppercase;background:var(--soft);color:var(--accent)}.references{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0 20px}.ref-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,#f8fbff);padding:14px}.ref-card h3{font-size:.9rem;margin-bottom:8px;color:var(--accent)}.ref-card a{display:inline-block;margin:3px 8px 3px 0;color:var(--accent-2);font-weight:800;text-decoration:none}.ref-card a:hover{text-decoration:underline}.badge.good{background:var(--good-bg);color:var(--good)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.notice{margin:16px 0;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#fbfdff;color:var(--muted);white-space:pre-line}.notice.bad{background:var(--bad-bg);color:var(--bad);border-color:#f0c9c3}.notice.good{background:var(--good-bg);color:var(--good);border-color:#c9ead4}.param-section{border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;background:#fff}.param-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}.param-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.error{color:var(--bad);font-size:13px;margin-top:7px;min-height:18px}.actions,.nav{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:11px 16px;font-weight:800;cursor:pointer}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button.ghost{background:transparent}button:disabled{opacity:.45;cursor:not-allowed}.preview{background:#101827;color:#e9eef7;padding:18px;border-radius:14px;overflow:auto;max-height:560px;line-height:1.45;white-space:pre}.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.summary-box{margin:0}.summary-box strong{display:block;font-size:1.2rem}.summary-box span{display:block;color:var(--muted);font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}.toggle-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#102135;color:white;padding:10px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}@media(max-width:820px){.hero,.layout{grid-template-columns:1fr}.steps{position:static;grid-template-columns:repeat(4,minmax(170px,1fr));overflow:auto}.step{min-width:170px}.hero{padding:22px}.panel{padding:18px}}@media print{body{background:#fff}.hero,.panel,.card,.step{box-shadow:none}.steps,.nav,.top-actions,.actions{display:none}.screen{display:block!important}.preview{color:#000;background:#fff;border:1px solid #ccc}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <h1>SYNAPS Configuration Assistant</h1>
+        <p class="subhead">Define inputs and parameters for the SYNAPS protein function prediction pipeline. </p>
+        <div class="top-actions">
+          <button type="button" id="loadDefaultsBtn">Restore defaults</button>
+          <button type="button" id="expandAllBtn">Show all enabled parameters</button>
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-row"><span id="validityDot" class="dot"></span><strong id="validityText">Ready</strong></div>
+        <small id="validityDetail">Complete the inputs to download.</small>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="steps" aria-label="Configuration steps">
+        <button class="step active" data-step="inputs">1. Inputs<span>FASTA, species, paths</span></button>
+        <button class="step" data-step="tools">2. Tools<span>Enable pipeline modules</span></button>
+        <button class="step" data-step="parameters">3. Parameters<span>Only enabled tools</span></button>
+        <button class="step" data-step="review">4. Review<span>Preview and download</span></button>
+      </aside>
+
+      <form id="configForm" class="panel" novalidate>
+        <section class="screen active" id="screen-inputs">
+          <h2>Inputs</h2>
+          <div class="field required">
+            <label for="input_fasta">Protein FASTA file</label>
+            <p class="help">FASTA file used as input for SYNAPS containing one or more protein sequences.</p>
+            <input id="input_fasta" type="text" placeholder="example.fasta" autocomplete="off" required />
+            <div class="error" id="err_input_fasta"></div>
+          </div>
+          <div class="field">
+            <label for="goslim_subset">GO slim subset</label>
+            <p class="help">GO slim subset used to categorise GO terms and identify putative enzymes and transporters.</p>
+            <select id="goslim_subset"></select>
+          </div>
+          <div class="field">
+            <label for="species">Species name</label>
+            <p class="help">Name of the species from which the protein sequences originate. Only used if LLM reasoning is enabled.</p>
+            <input id="species" type="text" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="msa_dir">Pre-computed MSA directory</label>
+            <p class="help">Optional absolute path to directory containing multiple sequence alignments in .a3m format.</p>
+            <input id="msa_dir" type="text" placeholder="/absolute/path/to/msas" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="pdb_dir">Pre-computed PDB directory</label>
+            <p class="help">Optional absolute path to directory containing structures in PDB format for structure based similarity tools. </p>
+            <input id="pdb_dir" type="text" placeholder="/absolute/path/to/pdbs" autocomplete="off" />
+          </div>
+        </section>
+
+        <section class="screen" id="screen-tools">
+          <h2>Tool selection</h2>
+          <p class="intro">Choose which SYNAPS modules to run. Dependency checks update immediately as you change options.</p>
+          <div class="references" aria-label="Tool references">
+            <div class="ref-card"><h3>Sequence Similarity</h3><a href="https://blast.ncbi.nlm.nih.gov/blast/Blast.cgi" target="_blank" rel="noopener">BLAST</a></div>
+            <div class="ref-card"><h3>Structure Similarity</h3><a href="https://github.com/steineggerlab/foldseek" target="_blank" rel="noopener">Foldseek</a></div>
+            <div class="ref-card"><h3>Structure Prediction</h3><a href="https://github.com/facebookresearch/esm" target="_blank" rel="noopener">ESM2</a><a href="https://github.com/jwohlwend/boltz" target="_blank" rel="noopener">Boltz-2</a></div>
+            <div class="ref-card"><h3>Function Prediction Machine Learning Models</h3><a href="https://github.com/tttianhao/CLEAN" target="_blank" rel="noopener">CLEAN</a><a href="https://github.com/bio-ontology-research-group/deepgo2" target="_blank" rel="noopener">DeepGO-SE</a><a href="https://github.com/google-research/proteinfer" target="_blank" rel="noopener">ProteInfer</a><a href="https://github.com/westlake-repl/ProTrek" target="_blank" rel="noopener">ProTrek</a></div>
+          </div>
+          <div class="tool-grid" id="toolControls"></div>
+          <div class="notice" id="dependencyNotice">No dependency issues yet.</div>
+        </section>
+
+        <section class="screen" id="screen-parameters">
+          <h2>Tool-specific parameters</h2>
+          <div id="parameterSections"></div>
+        </section>
+
+        <section class="screen" id="screen-review">
+          <h2>Review & download</h2>
+          <p class="intro">Review the summary and generated config. Download is enabled when all values and dependency rules pass validation.</p>
+          <div class="review-grid" id="reviewCards"></div>
+          <div class="notice" id="reviewNotice"></div>
+          <div class="actions">
+            <button type="button" id="downloadBtn" class="primary">Download nextflow.config</button>
+            <button type="button" id="copyBtn">Copy config</button>
+          </div>
+          <pre id="configPreview" class="preview" aria-label="Generated nextflow.config preview"></pre>
+        </section>
+
+        <footer class="nav">
+          <button type="button" id="prevBtn">Back</button>
+          <button type="button" id="nextBtn" class="primary">Next</button>
+        </footer>
+      </form>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+const defaults = {
+  input_fasta: '', goslim_subset: 'generic', species: '', msa_dir: '', pdb_dir: '',
+  tools: { structure_prediction: false, blast: true, foldseek: true, clean: true, deepgose: true, proteinfer: true, protrek: true, LLM: true },
+  blast: { max_seq_length: null, max_seqs_per_batch: 1000, max_evalue: '1e-5', min_qcov: 80, min_pident: 60, max_target_seqs: 5 },
+  boltz: { max_seq_length: 2048, max_seqs_per_batch: 100, diffusion_samples: 1 },
+  esmfold: { max_seq_length: 2048, max_seqs_per_batch: null },
+  foldseek: { max_seqs_per_batch: 2000, min_boltz_ptm: 0.6, min_esmfold_plddt: 80, min_bit_score: 150, min_qcov: 0.8, min_tcov: 0.8, max_target_seqs: 5 },
+  clean: { max_seq_length: 2048, max_seqs_per_batch: null, min_probability: 0.5 },
+  deepgose: { max_seq_length: 2048, max_seqs_per_batch: null, min_probability: 0.5 },
+  proteinfer: { max_seq_length: 2048, max_seqs_per_batch: null, min_probability: 0.5 },
+  protrek: { max_seq_length: 2048, max_seqs_per_batch: null, min_probability: 0.5 },
+  LLM: { llm_provider: 'anthropic', model: 'claude-sonnet-4-6' }
+};
+const invalidResidues = { blast: '*', boltz: '*', esmfold: '*', clean: 'BJOUXZ*', deepgose: 'BJOUXZ*', proteinfer: 'J*', protrek: '*' };
+let state = JSON.parse(JSON.stringify(defaults));
+const goslims = ['generic','aspergillus','candida','drosophila','mouse','plant','prokaryote','pombe','yeast'];
+const models = ['claude-haiku-4-5','claude-sonnet-4-6','claude-opus-4-6'];
+const toolLabels = {
+  structure_prediction: 'Structure Prediction',
+  blast: 'BLAST',
+  foldseek: 'foldseek',
+  clean: 'CLEAN',
+  deepgose: 'DeepGO-SE',
+  proteinfer: 'proteinfer',
+  protrek: 'ProTrek',
+  LLM: 'LLM',
+  boltz: 'Boltz-2',
+  esmfold: 'ESM2'
+};
+const toolInfo = {
+  structure_prediction: 'Predicts protein structures from sequence for downstream structure-based comparison.',
+  blast: 'BLAST identifies local sequence similarity to support functional inference from related proteins.',
+  foldseek: 'Foldseek performs fast, sensitive comparison of protein structures at large scale.',
+  clean: 'CLEAN uses contrastive learning to predict full four-level EC numbers for enzyme sequences.',
+  deepgose: 'DeepGO-SE predicts GO terms from protein sequences using a pretrained large language model and a neuro-symbolic model to perform protein function prediction as a form of approximate semantic entailment',
+  proteinfer: 'ProteInfer uses a convolutional neural network to predict Pfam labels, Gene Ontology terms, and EC numbers at multiple levels.',
+  protrek: 'A contrastive protein language model trained on protein sequence, structure and functional descriptions. In SYNAPS, ProTrek is used identify functionally similar proteins in Swiss-Prot based on ProTrek embeddings.',
+  LLM: 'Uses tool predictions plus species context to select the most likely 4-level EC number for putative enzymes.'
+};
+const paramMeta = {
+  max_seq_length: ['Maximum sequence length', 'Protein sequences above the specified length will be filtered out. Increasing this value may cause out-of-memory errors.'],
+  max_seqs_per_batch: ['Maximum sequences per batch', 'Local batch size for this step.'],
+  max_evalue: ['Maximum E-value', 'BLAST significance threshold.'],
+  min_qcov: ['Minimum query coverage', 'Smallest accepted query coverage.'],
+  min_pident: ['Minimum percent identity', 'Smallest accepted BLAST sequence identity.'],
+  max_target_seqs: ['Maximum target sequences', 'Maximum hits retained per query.'],
+  diffusion_samples: ['Diffusion samples', 'Number of Boltz structures to sample.'],
+  min_boltz_ptm: ['Minimum Boltz pTM', 'Boltz confidence cutoff for Foldseek input.'],
+  min_esmfold_plddt: ['Minimum ESMFold pLDDT', 'ESMFold confidence cutoff for Foldseek input.'],
+  min_bit_score: ['Minimum bit score', 'Smallest accepted Foldseek bit score.'],
+  min_tcov: ['Minimum target coverage', 'Smallest accepted target coverage.'],
+  min_probability: ['Minimum probability', 'Prediction score cutoff.'],
+  llm_provider: ['LLM provider', 'Provider used for LLM reasoning.'],
+  model: ['LLM model', 'Model used for LLM reasoning.']
+};
+let currentStep = 0; const steps = ['inputs','tools','parameters','review'];
+const $ = id => document.getElementById(id);
+function init(){
+  $('goslim_subset').innerHTML = goslims.map(x=>`<option value="${x}">${x}</option>`).join('');
+  ['input_fasta','goslim_subset','species','msa_dir','pdb_dir'].forEach(k => { $(k).value = state[k]; $(k).addEventListener('input', () => { state[k] = $(k).value; render(); }); });
+  renderTools(); renderParams(); bindNav(); showStep(0); render();
+}
+function resetState(){ state = JSON.parse(JSON.stringify(defaults)); ['input_fasta','goslim_subset','species','msa_dir','pdb_dir'].forEach(k => { $(k).value = state[k]; }); renderTools(); renderParams(); render(); toast('Defaults restored'); }
+function renderTools(){
+  const root=$('toolControls'); root.innerHTML='';
+  Object.keys(state.tools).forEach(tool=>{
+    const card=document.createElement('div');
+    const enabled = tool==='structure_prediction' ? state.tools[tool]!==false : !!state.tools[tool];
+    card.className='tool-card '+(enabled?'enabled':'disabled');
+    let control='';
+    if(tool==='structure_prediction') control = `<select id="tool_${tool}"><option value="false">false</option><option value="boltz">boltz</option><option value="esmfold">esmfold</option></select>`;
+    else control = `<select id="tool_${tool}"><option value="true">true</option><option value="false">false</option></select>`;
+    const badge = enabled ? '<span class="badge good">enabled</span>' : '<span class="badge">off</span>';
+    card.innerHTML = `<div class="tool-title"><label for="tool_${tool}">${toolLabels[tool] || tool}</label>${badge}</div><p class="help">${toolInfo[tool]}</p>${control}`;
+    root.appendChild(card);
+    const el=$(`tool_${tool}`); el.value = String(state.tools[tool]);
+    el.addEventListener('change',()=>{ state.tools[tool] = tool==='structure_prediction' ? (el.value==='false'?false:el.value) : el.value==='true'; renderTools(); renderParams(); render(); });
+  });
+}
+function makeInput(tool,k,v){
+  const [label, help] = paramMeta[k];
+  const id=`${tool}_${k}`; const nullAllowed = defaults[tool] && defaults[tool][k] === null;
+  let input='';
+  if(k==='llm_provider') input = `<select id="${id}"><option value="anthropic">anthropic</option></select>`;
+  else if(k==='model') input = `<select id="${id}">${models.map(m=>`<option value="${m}">${m}</option>`).join('')}</select>`;
+  else { const integerKeys = ['max_seq_length','max_seqs_per_batch','max_target_seqs','diffusion_samples','min_bit_score']; const mode = integerKeys.includes(k) ? ' inputmode="numeric" pattern="[0-9]*"' : ' inputmode="decimal"'; input = `<input id="${id}" type="text"${mode} value="${v===null?'null':v}" autocomplete="off">`; }
+  return `<div class="field"><label for="${id}">${label}</label><p class="help">${help}${nullAllowed ? ' Use <code>null</code> to leave unset.' : ''}</p>${input}<div class="error" id="err_${id}"></div></div>`;
+}
+function enabledParamTools(){
+  const arr=[];
+  if(state.tools.blast) arr.push('blast');
+  if(state.tools.structure_prediction==='boltz') arr.push('boltz');
+  if(state.tools.structure_prediction==='esmfold') arr.push('esmfold');
+  if(state.tools.foldseek) arr.push('foldseek');
+  ['clean','deepgose','proteinfer','protrek'].forEach(t=>{ if(state.tools[t]) arr.push(t); });
+  if(state.tools.LLM) arr.push('LLM');
+  return arr;
+}
+function renderParams(){
+  const root=$('parameterSections'); root.innerHTML='';
+  const tools=enabledParamTools();
+  if(!tools.length){ root.innerHTML='<div class="notice">No tool-specific parameters are available because all tools are disabled.</div>'; return; }
+  tools.forEach(tool=>{
+    const sec=document.createElement('section'); sec.className='param-section';
+    const keys=Object.keys(state[tool] || {});
+    sec.innerHTML = `<div class="param-head"><div><h3>${toolLabels[tool] || tool}</h3><p class="help">${toolInfo[tool] || 'Configure enabled tool parameters.'}</p></div><span class="badge">${keys.length} parameter${keys.length===1?'':'s'}</span></div><div class="param-grid">${keys.map(k=>makeInput(tool,k,state[tool][k])).join('')}</div>`;
+    root.appendChild(sec);
+    keys.forEach(k=>{ const el=$(`${tool}_${k}`); el.value = state[tool][k] === null ? 'null' : state[tool][k]; el.addEventListener('input',()=>{ const integerKeys = ['max_seq_length','max_seqs_per_batch','max_target_seqs','diffusion_samples','min_bit_score']; if(integerKeys.includes(k)){ const raw=el.value.trim(); const nullAllowed = defaults[tool] && defaults[tool][k] === null; if(!(nullAllowed && 'null'.startsWith(raw.toLowerCase()))){ el.value = el.value.replace(/[^0-9]/g,''); } } state[tool][k]=parseParam(tool,k,el.value); render(); }); });
+  });
+}
+function parseParam(tool,k,val){ if(String(val).trim().toLowerCase()==='null') return null; if(['max_evalue','llm_provider','model'].includes(k)) return String(val).trim(); const n=Number(val); return Number.isNaN(n) ? val : n; }
+function validateParam(tool,k,v){
+  if(v===null) return defaults[tool] && defaults[tool][k]===null ? '' : 'This parameter cannot be null.';
+  const isInt = Number.isInteger(Number(v)); const num=Number(v);
+  if(['max_seq_length','max_seqs_per_batch'].includes(k)) return isInt && num>0 ? '' : 'Enter an integer above 0.';
+  if(['max_target_seqs','diffusion_samples','min_bit_score'].includes(k)) return isInt && num>0 ? '' : 'Enter an integer above 0.';
+  if(tool==='blast' && ['min_qcov','min_pident'].includes(k)) return isInt && num>=0 && num<=100 ? '' : 'Enter an integer from 0 to 100.';
+  if(tool==='foldseek' && ['min_boltz_ptm','min_qcov','min_tcov'].includes(k)) return /^\d+(\.\d)?$/.test(String(v)) && num>=0 && num<=1 ? '' : 'Enter 0.0 to 1.0 with up to one decimal place.';
+  if(k==='min_esmfold_plddt') return num>=0 && num<=100 ? '' : 'Enter a value from 0 to 100.';
+  if(k==='min_probability') return /^\d+(\.\d)?$/.test(String(v)) && num>=0 && num<=1 ? '' : 'Enter 0.0 to 1.0 with up to one decimal place.';
+  if(k==='model') return models.includes(v) ? '' : 'Choose an allowed model.';
+  if(k==='llm_provider') return v==='anthropic' ? '' : 'Only anthropic is currently allowed.';
+  return '';
+}
+function validationErrors(){
+  const errors=[];
+  const fastaOK=/\.(fasta|fa|faa)$/i.test(state.input_fasta.trim());
+  const fastaErr=$('err_input_fasta'); if(fastaErr) fastaErr.textContent = fastaOK ? '' : 'Enter a .fasta, .fa, or .faa file name.';
+  $('input_fasta').classList.toggle('invalid', !fastaOK && state.input_fasta.trim().length>0);
+  if(!fastaOK) errors.push('Input FASTA is required and must end in .fasta, .fa, or .faa.');
+  const anyOther = Object.entries(state.tools).some(([k,v])=>k!=='LLM' && (k==='structure_prediction' ? v!==false : v));
+  if(state.tools.foldseek && state.tools.structure_prediction===false && !state.pdb_dir.trim()) errors.push('Foldseek requires structure prediction or a non-empty PDB directory.');
+  if(state.tools.LLM && !anyOther) errors.push('LLM requires at least one other tool to be enabled.');
+  if(state.tools.LLM && !state.species.trim()) errors.push('LLM requires a non-empty species value.');
+  enabledParamTools().forEach(tool=>Object.keys(state[tool]).forEach(k=>{ const msg=validateParam(tool,k,state[tool][k]); const err=$(`err_${tool}_${k}`); const input=$(`${tool}_${k}`); if(err) err.textContent=msg; if(input) input.classList.toggle('invalid', !!msg); if(msg) errors.push(`${tool}.${k}: ${msg}`); }));
+  return errors;
+}
+function render(){
+  const errors=validationErrors();
+  const depErrors=errors.filter(e=>e.includes('Foldseek')||e.includes('LLM'));
+  $('dependencyNotice').textContent = depErrors.length ? depErrors.join('\n') : 'Dependency checks passed for the current tool selection.';
+  $('dependencyNotice').className = 'notice '+(depErrors.length?'bad':'good');
+  $('validityDot').style.background = errors.length ? 'var(--bad)' : 'var(--good)';
+  $('validityText').textContent = errors.length ? `${errors.length} issue${errors.length>1?'s':''}` : 'Valid configuration';
+  $('validityDetail').textContent = errors.length ? errors[0] : 'Ready to download nextflow.config.';
+  $('downloadBtn').disabled = errors.length>0;
+  $('configPreview').textContent = buildConfig();
+  $('progressBar').style.width = `${((currentStep+1)/steps.length)*100}%`;
+  document.querySelectorAll('.step').forEach((b,i)=>b.classList.toggle('done', i<currentStep));
+  renderReview(errors);
+}
+function renderReview(errors){
+  const enabledTools = Object.entries(state.tools).filter(([k,v])=>k==='structure_prediction'?v!==false:v).map(([k,v])=>k==='structure_prediction'?`${toolLabels[k]}: ${v}`:(toolLabels[k] || k));
+  $('reviewCards').innerHTML = `
+    <div class="summary-box"><span>Input FASTA</span><strong>${escapeHtml(state.input_fasta.trim() || 'Missing')}</strong></div>
+    <div class="summary-box"><span>GO slim</span><strong>${escapeHtml(state.goslim_subset)}</strong></div>
+    <div class="summary-box"><span>Species</span><strong>${escapeHtml(state.species.trim() || 'null')}</strong></div>
+    <div class="summary-box"><span>Enabled tools</span><strong>${enabledTools.length}</strong><p class="micro">${escapeHtml(enabledTools.join(', ') || 'None')}</p></div>`;
+  $('reviewNotice').className = 'notice '+(errors.length?'bad':'good');
+  $('reviewNotice').textContent = errors.length ? `Fix these before downloading:\n- ${errors.join('\n- ')}` : 'All checks passed. The generated config is ready to download.';
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function q(s){ return `'${String(s).replaceAll('\\','\\\\').replaceAll("'","\\'")}'`; }
+function val(v){ return v===null ? 'null' : typeof v==='number' ? String(v) : q(v); }
+function mapBlock(name,obj,indent='    '){ const entries=Object.entries(obj).map(([k,v])=>`${indent}    ${k}: ${val(v)}`).join(',\n'); return `${indent}${name} = [\n${entries}\n${indent}]`; }
+function buildConfig(){
+  const selectedStructure = state.tools.structure_prediction;
+  const foldseekOut = {
+    max_seqs_per_batch: state.foldseek.max_seqs_per_batch,
+    min_boltz_ptm: state.foldseek.min_boltz_ptm,
+    min_esmfold_plddt: state.foldseek.min_esmfold_plddt,
+    min_bit_score: state.foldseek.min_bit_score,
+    min_qtmscore: state.foldseek.min_qcov,
+    min_ttmscore: state.foldseek.min_tcov,
+    max_target_seqs: state.foldseek.max_target_seqs
+  };
+  const lines=[];
+  lines.push('// Global default params');
+  lines.push('params {');
+  lines.push(`    input_fasta = ${q(state.input_fasta.trim())} // Path to input file`);
+  lines.push(`    goslim_subset = ${q(state.goslim_subset)} // Set to 'generic' or see https://geneontology.org/docs/go-subset-guide/ for other options. Download .obo file to reference_files dir.`);
+  lines.push('  ');
+  lines.push('    // Optional parameters');
+  lines.push(`    species = ${state.species.trim() ? q(state.species.trim()) : 'null'} // Required if LLM reasoning is enabled. `);
+  lines.push(`    msa_dir = ${q(state.msa_dir.trim())} // Optional FULL PATH to dir containing pre-computed msas in .a3m format.`);
+  lines.push(`    pdb_dir = ${q(state.pdb_dir.trim())} // Optional dir containing pre-computed pdb structures.`);
+  lines.push(`    cache_dir = '' // Dir where model weights, etc will be downloaded`);
+  lines.push('');
+  lines.push('    // Container image directory');
+  lines.push(`    container_dir = ''`);
+  lines.push('');
+  lines.push('    // Set to true to include, false to exclude');
+  lines.push('    tools = [');
+  lines.push(`        structure_prediction: ${val(selectedStructure)}, // options: 'boltz' | 'esmfold' | false`);
+  lines.push(`        blast: ${val(state.tools.blast)},`);
+  lines.push(`        foldseek: ${val(state.tools.foldseek)}, // If foldseek is set to true, structure_prediction must not be false or pdb_dir must not be null`);
+  lines.push(`        clean: ${val(state.tools.clean)},`);
+  lines.push(`        deepgose: ${val(state.tools.deepgose)},`);
+  lines.push(`        proteinfer: ${val(state.tools.proteinfer)},   `);
+  lines.push(`        protrek: ${val(state.tools.protrek)},`);
+  lines.push(`        LLM: ${val(state.tools.LLM)}`);
+  lines.push('    ]');
+  lines.push('');
+  lines.push('    // Tool specific parameters');
+  lines.push(mapBlock('blast', {...state.blast, invalid_residues: invalidResidues.blast}), '');
+  lines.push(mapBlock('boltz', {...state.boltz, invalid_residues: invalidResidues.boltz}), '');
+  lines.push('    mmseqs2 = [');
+  lines.push('        max_seqs_per_batch: 2000,');
+  lines.push('        max_seq_length: params.boltz.max_seq_length,');
+  lines.push('        invalid_residues: params.boltz.invalid_residues');
+  lines.push('    ]');
+  lines.push('');
+  lines.push(mapBlock('esmfold', {...state.esmfold, invalid_residues: invalidResidues.esmfold}), '');
+  lines.push(mapBlock('foldseek', foldseekOut), '');
+  ['clean','deepgose','proteinfer','protrek'].forEach(t=>{ lines.push(mapBlock(t, {...state[t], invalid_residues: invalidResidues[t]}), ''); });
+  lines.push(mapBlock('LLM', state.LLM));
+  lines.push('}');
+  lines.push('');
+  lines.push('profiles {');
+  lines.push('    // Configuration for different platforms (HPC, Cloud, Local, etc.)');
+  lines.push('    virga {');
+  lines.push("        includeConfig 'conf/virga.config'");
+  lines.push('    }');
+  lines.push('    debug {');
+  lines.push('        cleanup = false');
+  lines.push('    }');
+  lines.push('}');
+  lines.push('');
+  lines.push('workflow {');
+  lines.push('    output {');
+  lines.push("        mode = 'copy'   // or 'symlink'");
+  lines.push('    }');
+  lines.push('}');
+  lines.push('');
+  lines.push('manifest {');
+  lines.push('    // Tool information');
+  lines.push("    name = 'SYNAPS'");
+  lines.push('}');
+  return lines.join('\n');
+}
+function bindNav(){
+  document.querySelectorAll('.step').forEach((b,i)=>b.addEventListener('click',()=>showStep(i)));
+  $('prevBtn').addEventListener('click',()=>showStep(Math.max(0,currentStep-1)));
+  $('nextBtn').addEventListener('click',()=>showStep(Math.min(steps.length-1,currentStep+1)));
+  $('downloadBtn').addEventListener('click',()=>{ const errors=validationErrors(); if(errors.length){ showStep(3); render(); return; } const blob=new Blob([buildConfig()],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='nextflow.config'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href); toast('Downloaded nextflow.config'); });
+  $('copyBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(buildConfig()); toast('Config copied'); } catch(e){ toast('Copy unavailable in this browser'); } });
+  $('loadDefaultsBtn').addEventListener('click',resetState);
+  $('expandAllBtn').addEventListener('click',()=>{ showStep(2); toast('Showing enabled parameters'); });
+}
+function showStep(i){ currentStep=i; document.querySelectorAll('.step').forEach((b,j)=>b.classList.toggle('active',i===j)); steps.forEach((s,j)=>$(`screen-${s}`).classList.toggle('active',i===j)); $('prevBtn').disabled=i===0; $('nextBtn').style.display=i===steps.length-1?'none':'inline-block'; render(); }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+init();
+  </script>
+</body>
+</html>

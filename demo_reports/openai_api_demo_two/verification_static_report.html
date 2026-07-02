@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openai-api-demo-two | SYNAPS Static Verification Report</title>
+  <style>
+    :root {
+      --ink: #102135;
+      --muted: #5b6d80;
+      --line: #dbe6f0;
+      --blue: #163a63;
+      --green-bg: #e9f8ef;
+      --green: #13663d;
+      --amber-bg: #fff3dd;
+      --amber: #8b5b00;
+      --red-bg: #fff1f0;
+      --red: #8c2f24;
+    }
+    body {
+      margin: 0;
+      font-family: Avenir Next, Helvetica Neue, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef5fb 0%, #f9fbfd 100%);
+    }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 34px 0 22px; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -0.05em; line-height: 0.98; }
+    h2 { margin: 34px 0 14px; font-size: 1.35rem; }
+    h3 { margin: 0 0 10px; }
+    a { color: #2e6fb2; }
+    .hero, .panel, .protein-card {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 16px 42px rgba(13,44,80,0.08);
+    }
+    .hero { padding: 28px; }
+    .subhead { color: var(--muted); font-size: 1.05rem; line-height: 1.55; max-width: 820px; }
+    .meta, .cards, .summary-strip, .evidence-grid, .check-grid { display: grid; gap: 12px; }
+    .meta { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 20px; }
+    .meta div, .summary-strip div {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+    .label { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 18px 0; }
+    .card { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+    .card strong { font-size: 2rem; }
+    .panel { padding: 20px; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; }
+    th, td { padding: 12px; border-bottom: 1px solid #e5edf5; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .chip { display: inline-block; padding: 5px 9px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; text-transform: uppercase; }
+    .seal { background: var(--green-bg); color: var(--green); }
+    .review { background: var(--amber-bg); color: var(--amber); }
+    .reject { background: var(--red-bg); color: var(--red); }
+    .protein-card { padding: 24px; margin: 26px 0; }
+    .protein-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .protein-head h2 { margin: 0; font-size: 1.8rem; }
+    .summary-strip { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 18px 0; }
+    .decision-tree { display: grid; grid-template-columns: repeat(5, minmax(145px, 1fr)); gap: 10px; margin: 16px 0; }
+    .tree-node { border: 1px solid var(--line); border-radius: 16px; padding: 13px; background: #fbfdff; min-height: 96px; }
+    .tree-node span { color: var(--muted); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .tree-node strong { display: block; margin: 7px 0; }
+    .decision-path { counter-reset: step; list-style: none; padding: 0; margin: 10px 0; }
+    .decision-path li { counter-increment: step; margin: 9px 0; padding: 10px 12px 10px 42px; border: 1px solid var(--line); border-radius: 13px; background: #fff; position: relative; }
+    .decision-path li::before { content: counter(step); position: absolute; left: 12px; top: 10px; width: 21px; height: 21px; border-radius: 50%; background: var(--blue); color: white; display: grid; place-items: center; font-size: 0.75rem; font-weight: 800; }
+    .evidence-grid, .check-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .mini-card { border: 1px solid var(--line); border-radius: 16px; padding: 15px; background: #fff; }
+    .mini-card ul { padding-left: 18px; margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    .source { border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin: 10px 0; background: #fbfdff; }
+    .source small { color: var(--muted); font-weight: 700; }
+    .source-conclusion, .external-summary { border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: #fff; margin: 10px 0; }
+    .source-conclusion span, .external-summary span { display: block; color: #2e6fb2; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .source-conclusion p, .external-summary p { margin: 0; }
+    .followup-flow { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+    .followup-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fff; margin: 8px 0; }
+    .followup-card.succeeded { border-color: #bfe6ce; background: #f4fbf7; }
+    .followup-card.skipped, .followup-card.unavailable { border-color: #f2d9a7; background: #fffaf0; }
+    .followup-card.failed { border-color: #f4c7c3; background: #fff8f7; }
+    @media (max-width: 820px) { .decision-tree, .followup-flow { grid-template-columns: 1fr; } }
+    @media print { body { background: #fff; } .protein-card, .panel, .hero { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="hero">
+        <h1>SYNAPS Verification Report</h1>
+        <p class="subhead">Static, shareable snapshot of the protein function verification results. This file contains the final calls, curation decisions, evidence tiers, decision paths, tool analysis, and external knowledge evidence.</p>
+        <div class="meta">
+          <div><span class="label">Job</span><strong>openai-api-demo-two</strong></div>
+          <div><span class="label">Job ID</span><strong>cli_19d4f7f51094</strong></div>
+          <div><span class="label">Species</span><strong>Mycobacterium tuberculosis</strong></div>
+          <div><span class="label">Verifier</span><strong>openai</strong></div>
+        </div>
+      </div>
+    </header>
+    <section class="cards">
+      <div class="card"><span class="label">Proteins</span><strong>2</strong></div>
+      <div class="card"><span class="label">SEAL</span><strong>1</strong></div>
+      <div class="card"><span class="label">REVIEW</span><strong>1</strong></div>
+      <div class="card"><span class="label">REJECT</span><strong>0</strong></div>
+      <div class="card"><span class="label">Sealed EC</span><strong>1</strong></div>
+      <div class="card"><span class="label">Candidate EC</span><strong>1</strong></div>
+      <div class="card"><span class="label">Family-level</span><strong>0</strong></div>
+      <div class="card"><span class="label">REVIEW → SEAL</span><strong>0</strong></div>
+      <div class="card"><span class="label">Local rerun time</span><strong>0s</strong><p class="muted">avg 0.0s/protein</p></div>
+      <div class="card"><span class="label">Cache hits</span><strong>0</strong></div>
+      <div class="card"><span class="label">Fast-gated</span><strong>0</strong></div>
+      <div class="card"><span class="label">LLM adjudications</span><strong>2</strong></div>
+      <div class="card"><span class="label">External retrievals</span><strong>2</strong></div>
+      <div class="card"><span class="label">Expert compared</span><strong>0</strong><p class="muted">0.0% match rate</p></div>
+      <div class="card"><span class="label">False upgrades</span><strong>0</strong></div>
+    </section>
+    <section class="panel">
+      <h2>Measurable Improvement Summary</h2>
+      <div class="cards">
+        <div class="card"><span class="label">Raw SYNAPS full EC</span><strong>2/2</strong></div>
+        <div class="card"><span class="label">Verifier full EC</span><strong>2</strong><p class="muted">100.0% of proteins</p></div>
+        <div class="card"><span class="label">Sealed full EC</span><strong>1</strong><p class="muted">50.0% sealed</p></div>
+        <div class="card"><span class="label">Candidate full EC</span><strong>1</strong></div>
+        <div class="card"><span class="label">REVIEW → SEAL</span><strong>0</strong><p class="muted">0.0% of follow-up triggered</p></div>
+        <div class="card"><span class="label">No full EC → full EC</span><strong>0</strong></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>REVIEW Reason Breakdown</h2>
+      <p class="muted">These categories explain why proteins remain REVIEW instead of SEAL, so the next action can target the missing evidence rather than simply re-running everything.</p>
+      <table>
+        <thead><tr><th>Reason</th><th>Proteins</th></tr></thead>
+        <tbody><tr><td>external evidence weak</td><td>1</td></tr>
+<tr><td>missing domain / active-site</td><td>1</td></tr>
+<tr><td>missing homology</td><td>1</td></tr>
+<tr><td>missing reaction evidence</td><td>1</td></tr>
+<tr><td>missing structure</td><td>1</td></tr>
+<tr><td>model-only</td><td>1</td></tr></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Expert Comparison</h2>
+      <div class="cards">
+        <div class="card"><span class="label">Reference provided</span><strong>no</strong></div>
+        <div class="card"><span class="label">Reference rows</span><strong>0</strong></div>
+        <div class="card"><span class="label">Compared proteins</span><strong>0</strong></div>
+        <div class="card"><span class="label">Matches</span><strong>0</strong></div>
+        <div class="card"><span class="label">Mismatches</span><strong>0</strong></div>
+        <div class="card"><span class="label">False upgrades</span><strong>0</strong></div>
+      </div>
+      <p class="muted">Upload Helen's manual TSV/CSV to make this section quantitative; without a reference it reports no-reference rather than guessing.</p>
+    </section>
+    <section class="panel">
+      <h2>Representative Cases</h2>
+      <p class="muted">A small set of examples to make the dashboard easier to present: sealed calls, candidate calls, family-level calls, follow-up cases, and unresolved REVIEW cases.</p>
+      <table>
+        <thead><tr><th>Case type</th><th>Protein</th><th>Decision</th><th>Primary EC / candidates</th><th>Why it matters</th></tr></thead>
+        <tbody><tr><td>Sealed full EC</td><td><a href="#YP-177755-1-794">YP_177755.1_794</a></td><td><span class="chip seal">SEAL</span></td><td>6.3.5.3</td><td>Shows what evidence is strong enough to accept as a sealed enzyme call.</td></tr>
+<tr><td>Follow-up changed decision</td><td><a href="#NP-215326-1-816">NP_215326.1_816</a></td><td><span class="chip review">REVIEW</span></td><td>2.1.2.10</td><td>Shows whether local follow-up evidence changed the verifier outcome.</td></tr></tbody>
+      </table>
+    </section>
+    <section class="panel">
+      <h2>Results Overview</h2>
+      <table>
+        <thead>
+          <tr><th>Protein</th><th>Curation</th><th>Biological status</th><th>Output class</th><th>Primary EC / candidates</th><th>Follow-up / rerun</th><th>Confidence</th><th>Summary</th></tr>
+        </thead>
+        <tbody><tr><td><a href="#NP-215326-1-816">NP_215326.1_816</a></td><td><span class="chip review">REVIEW</span></td><td>Candidate proposed<br><span class="muted">model_only</span></td><td>Candidate EC</td><td><strong>2.1.2.10</strong><br><span class="muted">full_ec</span><br><span class="muted">Candidate ECs: 2.1.2.10</span></td><td>REVIEW/2.1.2.10/medium -&gt; REVIEW/2.1.2.10/high<br><span class="muted">rerun: none</span></td><td>high</td><td>Final decision: 2.1.2.10 (Candidate proposed, high confidence).</td></tr>
+<tr><td><a href="#YP-177755-1-794">YP_177755.1_794</a></td><td><span class="chip seal">SEAL</span></td><td>Sealed annotation<br><span class="muted">curated_homology</span></td><td>Sealed EC</td><td><strong>6.3.5.3</strong><br><span class="muted">full_ec</span><br><span class="muted">Candidate ECs: 6.3.5.3</span></td><td>not triggered<br><span class="muted">rerun: none</span></td><td>high</td><td>Final decision: 6.3.5.3 (Sealed annotation, high confidence).</td></tr></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Protein Details</h2>
+      
+<article class="protein-card" id="NP-215326-1-816">
+  <div class="protein-head">
+    <div>
+      <h2>NP_215326.1_816</h2>
+      <p class="muted">Final decision: 2.1.2.10 (Candidate proposed, high confidence).</p>
+    </div>
+    <div><span class="chip review">REVIEW</span></div>
+  </div>
+  <div class="summary-strip">
+    <div><span class="label">Primary EC result</span><strong>2.1.2.10</strong></div>
+    <div><span class="label">Biological status</span><strong>Candidate proposed</strong></div>
+    <div><span class="label">Output class</span><strong>Candidate EC</strong></div>
+    <div><span class="label">Evidence tier</span><strong>model_only</strong></div>
+    <div><span class="label">Reaction check</span><strong>supported</strong></div>
+  </div>
+  
+  <div class="panel compact-panel">
+    <h3>Input Metadata</h3>
+    <div class="summary-strip"><div><span class="label">Essentiality label</span><strong>ES</strong></div><div><span class="label">Name</span><strong>-</strong></div><div><span class="label">Original description</span><strong>hypothetical protein</strong></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>Decision Diagram</h3>
+    
+<div class="decision-tree">
+  <div class="tree-node"><span>1. Tool evidence</span><strong>2.1.2.10</strong><small>full_ec</small></div>
+  <div class="tree-node"><span>2. Homology / structure</span><strong>model_only</strong><small>weak_or_no_match</small></div>
+  <div class="tree-node"><span>3. Reaction gate</span><strong>supported</strong><small>Reaction check tool identified substrate and product context matching the EC 2.1.2.10 reaction, confirming reaction compatibility.</small></div>
+  <div class="tree-node"><span>4. External knowledge</span><strong>abstract-backed</strong><small>3 document item(s)</small></div>
+  <div class="tree-node"><span>5. Outcome</span><strong>REVIEW</strong><small>Candidate proposed</small></div>
+</div>
+
+    <p><strong>Seal provenance:</strong> Not sealed: result remains REVIEW/REJECT until the missing evidence gates are resolved.</p>
+    <p><span class="chip">kegg_api</span> <span class="chip">protrek</span> <span class="chip">reaction_check</span> <span class="chip">rhea_api</span> <span class="chip">deepgose</span> <span class="chip">proteinfer</span></p>
+    <h3>Step-by-step Route</h3>
+    <ul><li>Integrate multiple tool predictions</li><li>Identify consistent EC 2.1.2.10 predictions with reaction check support</li><li>Confirm substrate and reaction compatibility</li><li>Verify literature shows catalytic activity without conflict</li><li>Seal EC 2.1.2.10 annotation</li><li>Therefore the candidate remains REVIEW rather than a sealed annotation.</li><li>Follow-up loop changed the first-pass decision from REVIEW/2.1.2.10 to REVIEW/2.1.2.10.</li></ul>
+  </div>
+  <div class="panel">
+    <h3>Follow-up Verification Loop</h3>
+    
+<div class="followup-flow">
+  <div class="tree-node"><span>Round 1</span><strong>REVIEW</strong><small>2.1.2.10 · medium</small></div>
+  <div class="tree-node"><span>Local follow-up</span><strong>Triggered</strong><small>10 action(s), 3 evidence item(s)</small></div>
+  <div class="tree-node"><span>Final round</span><strong>REVIEW</strong><small>2.1.2.10 · high</small></div>
+</div>
+<h4>Round timeline</h4>
+<ul><li>Round 1: REVIEW / 2.1.2.10 (medium, model_only).</li><li>Round 2: REVIEW / 2.1.2.10 (high, model_only).</li><li>Round 3: no new local evidence strong enough for another verifier pass.</li></ul>
+<div class="followup-flow">
+  <div class="tree-node"><span>Before</span><strong>Round 1: REVIEW / 2.1.2.10 (medium, model_only).</strong></div>
+  <div class="tree-node"><span>Evidence added</span><small><ul><li>reaction_rhea_check: Added local reaction context for 2.1.2.10: 2.1.2.10 aminomethyltransferase.; Rhea 16945; Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.; substrate context: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</li><li>rhea_reaction_api_check: 2.1.2.10 aminomethyltransferase. | Rhea 16945 | N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+) | participants: N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate</li><li>kegg_api_lookup: 2.1.2.10 aminomethyltransferase | [protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125] | participants: [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</li></ul></small></div>
+  <div class="tree-node"><span>After</span><strong>Round 3: REVIEW / 2.1.2.10 (high, model_only).</strong></div>
+</div>
+<p><strong>Loop summary:</strong> Follow-up ran 10 local check(s), added 3 evidence item(s), and re-ran verification.</p>
+<p><strong>Decision change:</strong> REVIEW/2.1.2.10/medium -&gt; REVIEW/2.1.2.10/high</p>
+<p><strong>Local rerun runtime:</strong> 0s</p>
+<div class="evidence-grid">
+  <div class="mini-card"><h3>Candidate-level evidence</h3><ul><li>reaction_rhea_check: Added local reaction context for 2.1.2.10: 2.1.2.10 aminomethyltransferase.; Rhea 16945; Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.; substrate context: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</li><li>rhea_reaction_api_check: 2.1.2.10 aminomethyltransferase. | Rhea 16945 | N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+) | participants: N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate</li><li>kegg_api_lookup: 2.1.2.10 aminomethyltransferase | [protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125] | participants: [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</li><li>local EC/Rhea lookup: 2.1.2.10 aminomethyltransferase.; Rhea 16945; Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.; substrate context: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</li><li>Rhea REST API: 2.1.2.10 aminomethyltransferase. | Rhea 16945 | N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+) | participants: N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate</li><li>KEGG REST API: 2.1.2.10 aminomethyltransferase | [protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125] | participants: [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</li></ul></div>
+  <div class="mini-card"><h3>Seal-grade evidence</h3><p class="muted">No follow-up evidence crossed the stricter seal-grade gates.</p></div>
+  <div class="mini-card"><h3>Why not improved</h3><p class="muted">Follow-up changed the decision or no blocking reason was recorded.</p></div>
+  <div class="mini-card"><h3>Remaining gates</h3><ul><li>curated sequence-homology support</li><li>structure similarity support</li><li>reaction/substrate/cofactor support</li><li>domain/motif/active-site support</li><li>broader sequence database search</li><li>domain/motif scan</li></ul></div>
+</div>
+<div class="followup-card unavailable"><strong>unfiltered blast check</strong><br><small>Round 2 · unavailable</small><p>No unfiltered BLAST file was available for local follow-up.</p><p class="muted">Run or upload BLAST against Swiss-Prot/TrEMBL, then verify again.</p></div><div class="followup-card unavailable"><strong>unfiltered foldseek check</strong><br><small>Round 2 · unavailable</small><p>No unfiltered Foldseek file was available for local follow-up.</p><p class="muted">Predict or provide a structure, then run Foldseek against curated structures.</p></div><div class="followup-card succeeded"><strong>reaction rhea check</strong><br><small>Round 2 · succeeded</small><p>Added local reaction context for 2.1.2.10: 2.1.2.10 aminomethyltransferase.; Rhea 16945; Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.; substrate context: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</p><p class="muted">If still REVIEW, run active-site/substrate/cofactor checks.</p></div><div class="followup-card unavailable"><strong>domain signal check</strong><br><small>Round 2 · unavailable</small><p>No Pfam/InterPro/PROSITE-like domain or active-site signal was present in the selected outputs.</p><p class="muted">Run Pfam/InterProScan/PROSITE/SMART comparison before sealing.</p></div><div class="followup-card unavailable"><strong>uniprot feature api check</strong><br><small>Round 2 · unavailable</small><p>No UniProt accession was available in selected tool outputs.</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/uniprot_api/uniprot_feature_api.json</li></ul><p class="muted">Keep UniProt accessions in BLAST/Foldseek/ProTrek outputs, then re-run verification.</p></div><div class="followup-card succeeded"><strong>rhea reaction api check</strong><br><small>Round 2 · succeeded</small><p>Added Rhea reaction evidence for 2.1.2.10.</p><p class="muted"><strong>New hits:</strong> 1</p><p class="muted"><strong>Top hit:</strong> 2.1.2.10 aminomethyltransferase. | Rhea 16945 | N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+) | participants: N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/rhea_api/rhea_reaction_api.json</li></ul><p class="muted">If still REVIEW, validate active-site residues and substrate/cofactor compatibility.</p></div><div class="followup-card skipped"><strong>quickgo api lookup</strong><br><small>Round 2 · skipped</small><p>QuickGO records did not add EC/Rhea cross-reference evidence.</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/quickgo_api/quickgo_api.json</li></ul><p class="muted"></p></div><div class="followup-card succeeded"><strong>kegg api lookup</strong><br><small>Round 2 · succeeded</small><p>Added KEGG enzyme context for 2.1.2.10.</p><p class="muted"><strong>New hits:</strong> 1</p><p class="muted"><strong>Top hit:</strong> 2.1.2.10 aminomethyltransferase | [protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125] | participants: [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/kegg_api/kegg_api.json</li></ul><p class="muted">If still REVIEW, validate active-site residues or reaction specificity.</p></div><div class="followup-card unavailable"><strong>interpro api lookup</strong><br><small>Round 2 · unavailable</small><p>No UniProt accession was available for InterPro lookup.</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/interpro_api/interpro_api.json</li></ul><p class="muted">Run BLAST/Foldseek/ProTrek against UniProt and preserve hit accessions.</p></div><div class="followup-card unavailable"><strong>scanprosite api scan</strong><br><small>Round 2 · unavailable</small><p>Query sequence was unavailable for ScanProsite.</p><ul><li>/Users/ma047/Documents/snap/SYNAPS/webapp/storage/jobs/openai_api_demo_two/followup_reruns/NP_215326.1_816/round_2/scanprosite_api/scanprosite_api.json</li></ul><p class="muted">Provide protein_ID_map.json or FASTA input, then re-run motif scanning.</p></div>
+<h3>Evidence added or captured</h3>
+<ul><li>local EC/Rhea lookup: 2.1.2.10 aminomethyltransferase.; Rhea 16945; Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.; substrate context: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</li><li>Rhea REST API: 2.1.2.10 aminomethyltransferase. | Rhea 16945 | N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+) | participants: N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate</li><li>KEGG REST API: 2.1.2.10 aminomethyltransferase | [protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125] | participants: [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</li></ul>
+
+  </div>
+  <div class="panel">
+    <h3>Reaction-level Evidence</h3>
+    <div class="source"><strong>2.1.2.10 aminomethyltransferase</strong><p>[protein]-S8-aminomethyldihydrolipoyllysine + tetrahydrofolate = [protein]-dihydrolipoyllysine + 5,10-methylenetetrahydrofolate + NH3 [RN:R04125]</p><p class="muted"><strong>Rhea:</strong> not mapped</p><p class="muted"><strong>Substrate context:</strong> [protein]-S8-aminomethyldihydrolipoyllysine, tetrahydrofolate</p><p class="muted"><strong>Cofactor context:</strong> not extracted</p><p class="muted"><strong>Active-site / motif hints:</strong> not evaluated</p></div><div class="source"><strong>2.1.2.10 aminomethyltransferase.</strong><p>Catalysis of the reaction: N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4+.</p><p class="muted"><strong>Rhea:</strong> 16945</p><p class="muted"><strong>Substrate context:</strong> N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein], (6S)-5,6,7,8-tetrahydrofolate</p><p class="muted"><strong>Cofactor context:</strong> not extracted</p><p class="muted"><strong>Active-site / motif hints:</strong> not evaluated</p></div><div class="source"><strong>2.1.2.10 aminomethyltransferase.</strong><p>N(6)-[(R)-S(8)-aminomethyldihydrolipoyl]-L-lysyl-[protein] + (6S)-5,6,7,8-tetrahydrofolate = N(6)-[(R)-dihydrolipoyl]-L-lysyl-[protein] + (6R)-5,10-methylene-5,6,7,8-tetrahydrofolate + NH4(+)</p><p class="muted"><strong>Rhea:</strong> 16945</p><p class="muted"><strong>Substrate context:</strong> N-[-S-ammoniomethyldihydrolipoyl]-L-lysine residue, -5,6,7,8-tetrahydrofolate, N-[-dihydrolipoyl]-L-lysine residue, -5,10-methylenetetrahydrofolate, ammonium</p><p class="muted"><strong>Cofactor context:</strong> not extracted</p><p class="muted"><strong>Active-site / motif hints:</strong> not evaluated</p></div>
+  </div>
+  <div class="panel">
+    <h3>Specific EC Candidate Shortlist</h3>
+    <div class="source"><strong>2.1.2.10 · aminomethyltransferase</strong><p><strong>Confidence:</strong> high</p><p class="muted"><strong>Basis:</strong> Candidate proposed from available evidence.</p><p class="muted"><strong>Caveat:</strong> Tentative candidate for follow-up; not a sealed annotation.</p></div>
+  </div>
+  <div class="panel">
+    <h3>Domain / Motif Evidence</h3>
+    <p class="muted">No Pfam/InterPro/PROSITE motif or active-site conservation evidence was recorded.</p>
+  </div>
+  <div class="evidence-grid">
+    <div class="mini-card"><h3>Supports</h3><ul><li>KEGG API predicts EC 2.1.2.10 with reaction and substrate evidence</li><li>PROTREK predicts EC 2.1.2.10 with aminomethyltransferase activity GO term</li><li>REACTION_CHECK tool maps full EC 2.1.2.10 with Rhea reaction support</li><li>RHEA API confirms EC 2.1.2.10 with detailed catalytic reaction and substrates</li></ul></div>
+    <div class="mini-card"><h3>Limits</h3><ul><li>No independent experimental validation specific to this protein and EC 2.1.2.10 in literature provided</li><li>Active site or catalytic residue motifs were not detailed for additional confirmation</li><li>No direct structural homology evidence provided</li></ul></div>
+    <div class="mini-card"><h3>Conflicts</h3><p class="muted">No material conflicts recorded.</p></div>
+    <div class="mini-card"><h3>Recommended Next Actions</h3><ul><li>Perform active site and catalytic residue motif analysis to reinforce annotation</li><li>Obtain structural homology evidence to strengthen support</li><li>Conduct experimental validation to confirm enzymatic activity</li><li>Perform substrate/cofactor binding assays for functional confirmation</li></ul></div>
+  </div>
+  <div class="check-grid">
+    <div class="mini-card"><h3>Passed Checks</h3><ul><li>document conclusion: no conflicts found</li></ul></div>
+    <div class="mini-card"><h3>Failed Checks</h3><p class="muted">No failed checks recorded.</p></div>
+    <div class="mini-card"><h3>Not Evaluated</h3><ul><li>active site residue motif analysis</li><li>structural homology evidence</li><li>variant effect prediction</li><li>co-expression analysis</li><li>substrate specificity beyond reaction check</li></ul></div>
+  </div>
+  <div class="panel">
+    <h3>Per-tool Analysis</h3>
+    <table><thead><tr><th>Tool</th><th>Top call</th><th>Verdict</th><th>Supports final?</th><th>Interpretation</th></tr></thead><tbody><tr><td><strong>deepgose</strong></td><td>2.-.-.-</td><td>supportive</td><td>partial</td><td>DeepGOSE predicts transferase partial EC 2.-.-.- with moderate probability, supporting broad transferase function consistent with aminomethyltransferase.</td></tr><tr><td><strong>kegg_api</strong></td><td>2.1.2.10</td><td>supportive</td><td>yes</td><td>KEGG API gives a specific, full EC call with reaction and substrate evidence consistent with aminomethyltransferase, matching strongest candidate.</td></tr><tr><td><strong>proteinfer</strong></td><td>GO:0003824 (catalytic activity)</td><td>supportive</td><td>partial</td><td>Proteinfer provides supportive GO catalytic activity evidence consistent with enzymatic function.</td></tr><tr><td><strong>protrek</strong></td><td>2.1.2.10</td><td>supportive</td><td>yes</td><td>Protrek prediction aligns with EC 2.1.2.10, supporting aminomethyltransferase function with process and molecular function GO evidence.</td></tr><tr><td><strong>reaction_check</strong></td><td>2.1.2.10</td><td>supportive</td><td>yes</td><td>Reaction check tool adds strong reaction-level evidence for EC 2.1.2.10 by mapping substrates and product reactions.</td></tr><tr><td><strong>rhea_api</strong></td><td>2.1.2.10</td><td>supportive</td><td>yes</td><td>Rhea API offers strong reaction mapping and substrate information supporting EC 2.1.2.10 annotation with enzymatic catalytic context.</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h3>External Knowledge Evidence</h3>
+    <div class="external-summary"><span>Abstract conclusion</span><p>Abstracts confirm overall catalytic activity in Mycobacterium tuberculosis but do not specify EC 2.1.2.10; they support general enzymatic catalytic function and biochemical relevance in M. tuberculosis.</p></div><div class="external-summary"><span>Document conclusion</span><p>Document evidence provides broad enzymatic and catalytic context unrelated directly to EC 2.1.2.10 function, representing background enzymatic knowledge but no direct functional contradiction or confirmation.</p></div><div class="source"><strong>Structural and Biochemical Insights into the Arabinose and Xylose Derivatives of Cyclic-GAMP-Mediated Inhibition of &amp;lt;i&amp;gt;Mycobacterium tuberculosis&amp;lt;/i&amp;gt; Cyclic-di-AMP Phosphodiesterase.</strong><br><small>europepmc / abstract</small><div class="source-conclusion"><span>Relevant conclusion</span><p>Further studies revealed that these analogues inhibit the catalytic activity of CdnP.</p></div><p class="muted">Bacterial infection, including that of&lt;i&gt;Mycobacterium tuberculosis&lt;/i&gt;, leads to the accumulation of the bacterial cyclic dinucleotides (CDN), c-di-AMP and c-di-GMP, and the host cGAMP synthase-catalyzed CDN, 2&#x27;3&#x27;-cGAMP in the cytosol, which activates STING-dependent type I interferon (IFN) and NF-κB immune responses. The mycobacterial cyclic dinucleotide phosphodiesterase (CdnP) secreted into the host macrophages blunts host immunity by directly cleaving bacterial- and host-derived CDNs. The arabinose- and...</p><p class="muted">Query: GO:0003824 (catalytic activity) Mycobacterium tuberculosis</p><a href="https://europepmc.org/article/MED/42206963">Open source</a></div><div class="source"><strong>Structural and binding studies of the mycobacterial heat shock protein reveal a silent state and offer insights into dendritic cell activation.</strong><br><small>europepmc / abstract</small><div class="source-conclusion"><span>Relevant conclusion</span><p>However, we lack a full understanding of the molecular determinants of HtpG&lt;sub&gt;Mtb&lt;/sub&gt; catalytic activity and Toll Like Receptor 4 activation, due to the lack of structural and biophysical data.</p></div><p class="muted">HtpG&lt;sub&gt;Mtb&lt;/sub&gt; of Mycobacterium tuberculosis is an ATP-dependent heat shock protein that assists the correct folding of nascent and stress-accumulated misfolded proteins, in concert with other chaperones. Besides playing a role in stress response, it is able to elicit an immune response against M. tuberculosis infection by activating Dendritic Cells in a Toll Like Receptor 4-mediated manner. However, we lack a full understanding of the molecular determinants of HtpG&lt;sub&gt;Mtb&lt;/sub&gt; catalytic activity and Toll...</p><p class="muted">Query: GO:0003824 (catalytic activity) Mycobacterium tuberculosis</p><a href="https://europepmc.org/article/MED/41794242">Open source</a></div><div class="source"><strong>Bedaquiline inhibits the ATP synthase leak channel and prevents glutamate-induced neuronal death</strong><br><small>europepmc / abstract</small><div class="source-conclusion"><span>Relevant conclusion</span><p>Bedaquiline (BDQ), a member of the diarylquinoline class of drugs, was shown to selectively inhibit the catalytic activity of Mycobacterium tuberculosis ATP synthase with no effect on the mammalian enzyme.</p></div><p class="muted">F O F 1 -ATP synthase is one of the most abundant proteins of the mitochondrial inner membrane and the primary enzyme responsible for ATP production in eukaryotic cells. Nevertheless, it was recently reported to play a prominent role in cell death by forming a large-conductance leak channel in the mitochondrial permeability transition pore (mPTP), making it a promising therapeutic target. Bedaquiline (BDQ), a member of the diarylquinoline class of drugs, was shown to selectively inhibit the catalytic activity...</p><p class="muted">Query: GO:0003824 (catalytic activity) Mycobacterium tuberculosis</p><a href="https://europepmc.org/article/PPR/PPR1229012">Open source</a></div><div class="source"><strong>Scytalone dehydratase</strong><br><small>uniprot / broad_context</small><div class="source-conclusion"><span>Relevant conclusion</span><p>Is also able to dehydrate the alternate substrate 2,3-dihydro-2,5-dihydroxy-4H-benzopyran-4-one (DDBO) to 5-hydroxy-4H-1-benzopyran-4-one (HBO) (PubMed:10320327, PubMed:10386945, PubMed:11790103, PubMed:9466791, PubMed:9466792) scytalone = 1,3,8-trihydroxynaphthalene + H2O EC 4.2.1.94</p></div><p class="muted">Is also able to dehydrate the alternate substrate 2,3-dihydro-2,5-dihydroxy-4H-benzopyran-4-one (DDBO) to 5-hydroxy-4H-1-benzopyran-4-one (HBO) (PubMed:10320327, PubMed:10386945, PubMed:11790103, PubMed:9466791, PubMed:9466792) scytalone = 1,3,8-trihydroxynaphthalene + H2O EC 4.2.1.94</p><p class="muted">Query: 2.1.2.10 Rhea 16945 active site</p><a href="https://www.uniprot.org/uniprotkb/P56221/entry">Open source</a></div>
+  </div>
+</article>
+
+
+<article class="protein-card" id="YP-177755-1-794">
+  <div class="protein-head">
+    <div>
+      <h2>YP_177755.1_794</h2>
+      <p class="muted">Final decision: 6.3.5.3 (Sealed annotation, high confidence).</p>
+    </div>
+    <div><span class="chip seal">SEAL</span></div>
+  </div>
+  <div class="summary-strip">
+    <div><span class="label">Primary EC result</span><strong>6.3.5.3</strong></div>
+    <div><span class="label">Biological status</span><strong>Sealed annotation</strong></div>
+    <div><span class="label">Output class</span><strong>Sealed EC</strong></div>
+    <div><span class="label">Evidence tier</span><strong>curated_homology</strong></div>
+    <div><span class="label">Reaction check</span><strong>not_evaluated</strong></div>
+  </div>
+  
+  <div class="panel compact-panel">
+    <h3>Input Metadata</h3>
+    <div class="summary-strip"><div><span class="label">Essentiality label</span><strong>ES</strong></div><div><span class="label">Name</span><strong>-</strong></div><div><span class="label">Original description</span><strong>hypothetical protein</strong></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>Decision Diagram</h3>
+    
+<div class="decision-tree">
+  <div class="tree-node"><span>1. Tool evidence</span><strong>6.3.5.3</strong><small>full_ec</small></div>
+  <div class="tree-node"><span>2. Homology / structure</span><strong>curated_homology</strong><small>swissprot_similarity</small></div>
+  <div class="tree-node"><span>3. Reaction gate</span><strong>not_evaluated</strong><small>Full EC requires reaction-level confirmation: substrate/cofactor/domain/active-site evidence is missing.</small></div>
+  <div class="tree-node"><span>4. External knowledge</span><strong>abstract-backed</strong><small>0 document item(s)</small></div>
+  <div class="tree-node"><span>5. Outcome</span><strong>SEAL</strong><small>Sealed annotation</small></div>
+</div>
+
+    <p><strong>Seal provenance:</strong> Sealed because: Swiss-Prot BLAST; Foldseek structural alignment; ProTrek and ProteinFer integrated function predictors; Literature abstracts from Europe PMC.</p>
+    <p><span class="chip">Swiss-Prot BLAST</span> <span class="chip">Foldseek structural alignment</span> <span class="chip">ProTrek and ProteinFer integrated function predictors</span> <span class="chip">Literature abstracts from Europe PMC</span></p>
+    <h3>Step-by-step Route</h3>
+    <ul><li>Workflow route: fast gate required external evidence and LLM adjudication.</li><li>Check strong homology BLAST hits with specific EC assignment</li><li>Confirm structural similarity supporting enzymatic fold (Foldseek)</li><li>Review consensus among orthogonal tools (ProTrek, ProteinFer, DeepGOse)</li><li>Assess literature evidence for enzyme function in species/organism context</li><li>No conflicts found; seal annotation as EC 6.3.5.3</li></ul>
+  </div>
+  <div class="panel">
+    <h3>Follow-up Verification Loop</h3>
+    
+<div class="followup-flow">
+  <div class="tree-node"><span>Round 1</span><strong>SEAL</strong><small>6.3.5.3 · high</small></div>
+  <div class="tree-node"><span>Local follow-up</span><strong>Not triggered</strong><small>0 action(s), 0 evidence item(s)</small></div>
+  <div class="tree-node"><span>Final round</span><strong>SEAL</strong><small>6.3.5.3 · high</small></div>
+</div>
+<h4>Round timeline</h4>
+<p class="muted">No round timeline was recorded.</p>
+<div class="followup-flow">
+  <div class="tree-node"><span>Before</span><strong>SEAL</strong></div>
+  <div class="tree-node"><span>Evidence added</span><small><p class="muted">No new follow-up evidence was added.</p></small></div>
+  <div class="tree-node"><span>After</span><strong>SEAL</strong></div>
+</div>
+<p><strong>Loop summary:</strong> Follow-up loop was not triggered because the first-pass decision was SEAL.</p>
+<p><strong>Decision change:</strong> not_triggered</p>
+<p><strong>Local rerun runtime:</strong> 0s</p>
+<div class="evidence-grid">
+  <div class="mini-card"><h3>Candidate-level evidence</h3><p class="muted">No candidate-level evidence was added by follow-up.</p></div>
+  <div class="mini-card"><h3>Seal-grade evidence</h3><p class="muted">No follow-up evidence crossed the stricter seal-grade gates.</p></div>
+  <div class="mini-card"><h3>Why not improved</h3><ul><li>Follow-up was not triggered because the first-pass decision did not require it.</li></ul></div>
+  <div class="mini-card"><h3>Remaining gates</h3><ul><li>curated sequence-homology support</li><li>structure similarity support</li><li>reaction/substrate/cofactor support</li><li>domain/motif/active-site support</li></ul></div>
+</div>
+<p class="muted">No follow-up actions were attempted.</p>
+<h3>Evidence added or captured</h3>
+<p class="muted">No follow-up evidence was added.</p>
+
+  </div>
+  <div class="panel">
+    <h3>Reaction-level Evidence</h3>
+    <div class="source"><strong>6.3.5.3 phosphoribosylformylglycinamidine synthase.</strong><p>Catalysis of the reaction: N(2)-formyl-N(1)-(5-phospho-D-ribosyl)glycinamide + L-glutamine + ATP + H2O = 2-(formamido)-N(1)-(5-phospho-D-ribosyl)acetamidine + L-glutamate + ADP + 2 H+ + phosphate.</p><p class="muted"><strong>Rhea:</strong> 17129</p><p class="muted"><strong>Substrate context:</strong> N(2)-formyl-N(1)-(5-phospho-D-ribosyl)glycinamide, L-glutamine</p><p class="muted"><strong>Cofactor context:</strong> ATP</p><p class="muted"><strong>Active-site / motif hints:</strong> not evaluated</p></div>
+  </div>
+  <div class="panel">
+    <h3>Specific EC Candidate Shortlist</h3>
+    <div class="source"><strong>6.3.5.3 · phosphoribosylformylglycinamidine synthase</strong><p><strong>Confidence:</strong> high</p><p class="muted"><strong>Basis:</strong> Candidate proposed from available evidence.</p><p class="muted"><strong>Caveat:</strong> Protein length is relatively short, could represent a partial protein or domain.</p></div>
+  </div>
+  <div class="panel">
+    <h3>Domain / Motif Evidence</h3>
+    <p class="muted">No Pfam/InterPro/PROSITE motif or active-site conservation evidence was recorded.</p>
+  </div>
+  <div class="evidence-grid">
+    <div class="mini-card"><h3>Supports</h3><ul><li>Blast top hit with 84.81% identity and full coverage to EC 6.3.5.3 protein.</li><li>Foldseek structural similarity (qTM 0.9032) to EC 6.3.5.3 annotated enzyme.</li><li>High probabilities for EC 6.3.5.3 from ProTrek (0.986) and ProteinFer (0.66).</li><li>Literature abstracts linking enzyme activity 6.3.5.3 to de novo purine biosynthesis in Mycobacterium tuberculosis.</li></ul></div>
+    <div class="mini-card"><h3>Limits</h3><ul><li>No direct experimental characterization of this exact protein sequence reported.</li><li>Protein length is short (79 residues), possibly partial or domain-level sequence - structural/active site confirmation could strengthen annotation.</li><li>Full EC requires reaction-level confirmation: substrate/cofactor/domain/active-site evidence is missing.</li></ul></div>
+    <div class="mini-card"><h3>Conflicts</h3><p class="muted">No material conflicts recorded.</p></div>
+    <div class="mini-card"><h3>Recommended Next Actions</h3><ul><li>Perform experimental validation for enzymatic activity and substrate binding</li><li>Obtain structural studies for active site confirmation</li><li>Refine annotation with domain and active site residue analyses</li></ul></div>
+  </div>
+  <div class="check-grid">
+    <div class="mini-card"><h3>Passed Checks</h3><ul><li>Strong sequence homology to validated enzyme</li><li>Structural similarity to enzyme with same EC</li><li>Literature supporting enzyme function in organism</li><li>Orthogonal tool agreement on enzymatic function</li></ul></div>
+    <div class="mini-card"><h3>Failed Checks</h3><ul><li>Reaction-level support check failed: Full EC requires reaction-level confirmation: substrate/cofactor/domain/active-site evidence is missing.</li></ul></div>
+    <div class="mini-card"><h3>Not Evaluated</h3><ul><li>Active site/residue level confirmation</li><li>Direct experimental enzymatic assay</li><li>Substrate/cofactor binding evidence</li></ul></div>
+  </div>
+  <div class="panel">
+    <h3>Per-tool Analysis</h3>
+    <table><thead><tr><th>Tool</th><th>Top call</th><th>Verdict</th><th>Supports final?</th><th>Interpretation</th></tr></thead><tbody><tr><td><strong>blast</strong></td><td>6.3.5.3</td><td>supportive</td><td>yes</td><td>Strong homology-based function call with excellent evalue, bitscore, and identity metrics.</td></tr><tr><td><strong>foldseek</strong></td><td>6.3.5.3</td><td>supportive</td><td>yes</td><td>High-quality structural match consistent with enzymatic function and supporting homologous annotation.</td></tr><tr><td><strong>deepgose</strong></td><td>GO:0003824 (catalytic activity)</td><td>supportive</td><td>partial</td><td>Functional prediction agrees with enzymatic activity though less specific.</td></tr><tr><td><strong>proteinfer</strong></td><td>6.3.5.3</td><td>supportive</td><td>yes</td><td>Reinforces enzymatic annotation from an integrative functional predictor.</td></tr><tr><td><strong>protrek</strong></td><td>6.3.5.3</td><td>supportive</td><td>yes</td><td>Strong support from specialized predictor for enzymatic activity matching other data.</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h3>External Knowledge Evidence</h3>
+    <div class="external-summary"><span>Abstract conclusion</span><p>Abstracts provide context for the enzyme 6.3.5.3 in Mycobacterium tuberculosis, emphasizing its role in purine biosynthesis and regulation, supporting the functional annotation.</p></div><div class="external-summary"><span>Document conclusion</span><p>No document-level conclusion evidence was retrieved for this protein.</p></div><div class="source"><strong>A journey into the regulatory secrets of the &lt;i&gt;de novo&lt;/i&gt; purine nucleotide biosynthesis.</strong><br><small>europepmc / abstract</small><div class="source-conclusion"><span>Relevant conclusion</span><p>Recent years have seen a renewed interest in the DNPNB enzymes, with some being highlighted as promising targets for therapeutic molecules.</p></div><p class="muted">&lt;i&gt;De novo&lt;/i&gt; purine nucleotide biosynthesis (DNPNB) consists of sequential reactions that are majorly conserved in living organisms. Several regulation events take place to maintain physiological concentrations of adenylate and guanylate nucleotides in cells and to fine-tune the production of purine nucleotides in response to changing cellular demands. Recent years have seen a renewed interest in the DNPNB enzymes, with some being highlighted as promising targets for therapeutic molecules. Herein, a review of...</p><p class="muted">Query: GO:0005737 (cytoplasm) 6.3.5.3 Mycobacterium tuberculosis</p><a href="https://europepmc.org/article/MED/38444943">Open source</a></div><div class="source"><strong>Implementation of homology based and non-homology based computational methods for the identification and annotation of orphan enzymes: using Mycobacterium tuberculosis H37Rv as a case study.</strong><br><small>europepmc / abstract</small><div class="source-conclusion"><span>Relevant conclusion</span><p>We have developed two computational procedures using network theory to identify orphan enzymes (&#x27;Hole finding protocol&#x27;) coupled with the identification of candidate proteins for the predicted orphan enzyme (&#x27;Hole filling protocol&#x27;).</p></div><p class="muted">&lt;h4&gt;Background&lt;/h4&gt;Homology based methods are one of the most important and widely used approaches for functional annotation of high-throughput microbial genome data. A major limitation of these methods is the absence of well-characterized sequences for certain functions. The non-homology methods based on the context and the interactions of a protein are very useful for identifying missing metabolic activities and functional annotation in the absence of significant sequence similarity. In the current work, we...</p><p class="muted">Query: 6.3.5.3 Mycobacterium tuberculosis</p><a href="https://europepmc.org/article/MED/33076816">Open source</a></div>
+  </div>
+</article>
+
+    </section>
+  </div>
+</body>
+</html>

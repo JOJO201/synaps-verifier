@@ -1,0 +1,22 @@
+flowchart TD
+    A["**Inputs**<br/>Fasta containing 1 or more sequences<br/>Optional: species name (used for LLM reasoning)"] --> B["MAP_IDS<br/>Map original protein IDs to new IDs for consistency between tools."]
+    B --> C["FILTER_FASTA<br/>Filter protein sequences per enabled tool for length and amino acid requirements"]
+
+    C --> D["**Sequence-based similarity or AI/ML annotation tools**<br/>BLAST<br/>CLEAN<br/>DeepGO-SE<br/>Proteinfer<br/>ProTrek"]
+
+    C --> E["**Structure prediction**<br/>ESMFold OR Boltz OR directory of pre-computed structures"]
+    E --> F["**Structure-based similarity annotations**<br/>Foldseek"]
+
+    D --> H["PROCESS_ALL_<br/>ANNOTATIONS<br/>Compile output from each enabled tool. Map GO and EC numbers to corresponding GO, EC or Rhea numbers."]
+    F --> H
+
+    H --> I["Compiled annotations"]
+    I --> J["EXTRACT_ENZYMES_<br/>TRANSPORTERS<br/>Generate a list of predicted enzymes and a list of predicted transporters."]
+    J --> K["Enzyme IDs"]
+
+    I --> L["Optional Claude LLM reasoning"]
+    K --> L
+
+    H --> M["**Output Files**<br/>processed inputs<br/>tool predictions<br/>structures<br/>compiled annotations<br/>enzyme/transporter IDs<br/>Claude outputs"]
+    K --> M
+    L --> M

@@ -1,0 +1,2 @@
+"""SYNAPS web verifier package."""
+

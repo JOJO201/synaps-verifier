@@ -1,0 +1,102 @@
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-base-ubuntu22.04
+
+%setup
+    # create mount points from $APPTAINER_BINDPATH if set on the build host,
+    # APPTAINER_BINDPATH format: src[:dest[:opts]],src2[:dest2],...
+    if [ -n "${APPTAINER_BINDPATH}" ]; then
+        echo "${APPTAINER_BINDPATH}" | tr ',' '\n' | while IFS= read -r entry; do
+            # strip any options field (third colon-delimited token)
+            dest=$(echo "${entry}" | cut -d: -f2)
+            # if no colon, destination == source
+            [ -z "${dest}" ] && dest=$(echo "${entry}" | cut -d: -f1)
+            mkdir -p "${APPTAINER_ROOTFS}${dest}"
+        done
+    fi
+
+%post
+# install build deps
+apt-get -q update
+DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
+    git \
+    wget \
+    curl \
+    unzip \
+    python3 \
+    python3-dev \
+    build-essential \
+    software-properties-common \
+    libgomp1
+
+# install uv to /usr/local/bin
+curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/usr/local/bin sh
+
+# create virtual environment with Python 3.10
+uv venv /opt/venv --python 3.10
+export VIRTUAL_ENV=/opt/venv
+export PATH="/opt/venv/bin:$PATH"
+
+# install PyTorch 2.4.0 with CUDA 12.4 support (matches container CUDA 12.4.1 base)
+# Using cu124 ensures nvidia-cublas-cu12 and nvidia-cublaslt-cu12 are both at 12.4.x,
+# preventing the ABI mismatch when faiss-gpu-cu12 is also installed
+uv pip install torch==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cu124
+
+# install faiss-gpu for GPU-accelerated nearest-neighbour search
+uv pip install faiss-gpu-cu12
+
+# install remaining ProTrek dependencies
+# torchmetrics>=1.0 required: v0.9.3 imports pkg_resources which is absent in uv envs
+uv pip install setuptools
+uv pip install \
+    transformers==4.48.1 \
+    pytorch-lightning==2.5.0 \
+    torchmetrics==0.10.3 \
+    biopython==1.83 \
+    numpy==1.26.4 \
+    pandas==2.1.1 \
+    scikit-learn==1.3.1 \
+    easydict==1.10 \
+    lmdb==1.4.1 \
+    multiprocess==0.70.15 \
+    tabulate==0.9.0
+
+# clone ProTrek repository
+git clone https://github.com/westlake-repl/ProTrek.git /ProTrek && cd /ProTrek && git checkout 9ad9cc5
+
+# cleanup
+apt-get autoremove -y
+apt-get clean
+
+# persist environment; PYTHONPATH includes /ProTrek so that
+# "from model.ProTrek.protrek_trimodal_model import ..." resolves correctly
+echo 'export VIRTUAL_ENV=/opt/venv' >> $APPTAINER_ENVIRONMENT
+echo 'export PATH="/opt/venv/bin:$PATH"' >> $APPTAINER_ENVIRONMENT
+echo 'export PYTHONPATH="/ProTrek${PYTHONPATH:+:$PYTHONPATH}"' >> $APPTAINER_ENVIRONMENT
+
+%runscript
+    # The retrieval script uses relative paths for model weights
+    # (weights/ProTrek_650M/...), so run from /ProTrek where the weights
+    # directory should be bind-mounted at runtime.
+    cd /ProTrek
+    if [ $# -eq 0 ]; then
+        exec /bin/bash --norc
+    else
+        exec "$@"
+    fi
+
+%labels
+    Version 1.0.0
+    Description "Apptainer container for ProTrek trimodal protein language model with CUDA 12.4"
+
+%help
+    ProTrek container for protein sequence/structure/function retrieval.
+
+    Model weights are NOT included in the image (too large).
+    Download them before running and bind-mount the weights directory:
+
+      huggingface-cli download westlake-repl/ProTrek_650M \
+          --repo-type model \
+          --local-dir /path/to/weights/ProTrek_650M
+
+    Interactive shell:
+      apptainer --nv shell protrek.sif

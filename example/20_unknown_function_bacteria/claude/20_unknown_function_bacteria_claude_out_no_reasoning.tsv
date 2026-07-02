@@ -1,0 +1,6 @@
+Protein ID	most_likely_EC_number	alternative_EC_number	EC_number_confidence	cellular_compartment_of_substrates	cellular_compartment_of_products	nucleoside_triphosphate_requirement
+CAQ69319.1	7.1.1.7	7.1.1.9	low	cytosol	periplasm	not required
+CBJ49630.2	2.7.7.48	2.7.7.4	low	cytosol	cytosol	ATP
+CAH9417562.1	3.6.1.6	3.6.1.15	low	cytosol	cytosol	not required
+GAM14417.1	6.3.1.14	none	medium	cytosol	cytosol	ATP
+CDG20170.1	3.1.21.10	3.1.21.10	high	cytosol	cytosol	not required

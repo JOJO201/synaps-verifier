@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+{% block title %}New Job | SYNAPS Web Verifier{% endblock %}
+{% block content %}
+  <section class="landing-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Verification by design</p>
+      <h1>Turn SYNAPS predictions into curator-ready decisions.</h1>
+      <p class="hero-summary">
+        Fast-gate obvious calls, route uncertain proteins through targeted follow-up,
+        and use GPT only where evidence needs adjudication.
+      </p>
+      <div class="hero-actions">
+        <a class="button hero-button" href="#new-job">Start a verification run</a>
+        <a class="button secondary" href="/expert_reference_template.tsv">Download expert benchmark template</a>
+      </div>
+      <div class="hero-badges">
+        <span>SEAL / REVIEW / REJECT</span>
+        <span>Evidence provenance</span>
+        <span>Static report export</span>
+      </div>
+    </div>
+    <div class="workflow-card">
+      <div class="workflow-step">
+        <span>1</span>
+        <strong>Fast gate</strong>
+        <p>Rules identify obvious SEALs and clear evidence gaps before spending tokens.</p>
+      </div>
+      <div class="workflow-step">
+        <span>2</span>
+        <strong>Follow-up</strong>
+        <p>Missing homology, structure, reaction, and motif evidence trigger targeted checks.</p>
+      </div>
+      <div class="workflow-step">
+        <span>3</span>
+        <strong>Adjudicate</strong>
+        <p>LLM synthesis is reserved for REVIEW, conflict, or forced review cases.</p>
+      </div>
+      <div class="workflow-step">
+        <span>4</span>
+        <strong>Report</strong>
+        <p>Outputs include final call, decision path, per-tool analysis, and benchmark metrics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="readiness-panel">
+    <div>
+      <p class="eyebrow">System readiness</p>
+      <h2>Configured evidence sources</h2>
+      <p class="muted">
+        OpenAI is {% if openai_key_present %}configured for literature-backed adjudication{% else %}not configured; jobs can still use mock verification{% endif %}.
+        Local tools are optional and only run for REVIEW proteins when enabled.
+      </p>
+    </div>
+    <div class="readiness-card">
+      <div class="source-card-head">
+        <strong>Local follow-up</strong>
+        <span class="{% if local_rerun_status.ready %}ready-chip{% else %}warning-chip{% endif %}">
+          {% if local_rerun_status.ready %}Ready{% else %}Partial{% endif %}
+        </span>
+      </div>
+      <div class="rerun-status-grid">
+        <div>
+          <span>BLAST</span>
+          <strong>{% if local_rerun_status.blast_ready %}Ready{% else %}Unavailable{% endif %}</strong>
+          <small>{{ local_rerun_status.blast_db_label }} DB</small>
+        </div>
+        <div>
+          <span>TrEMBL</span>
+          <strong>{% if local_rerun_status.trembl_ready %}Ready{% elif local_rerun_status.trembl_is_configured %}Needs maps{% else %}Optional{% endif %}</strong>
+          <small>{{ local_rerun_status.trembl_db_label }}</small>
+        </div>
+        <div>
+          <span>Foldseek</span>
+          <strong>{% if local_rerun_status.foldseek_ready %}Ready{% else %}Unavailable{% endif %}</strong>
+          <small>{{ local_rerun_status.foldseek_db_label }} DB</small>
+        </div>
+        <div>
+          <span>DIAMOND</span>
+          <strong>{% if local_rerun_status.diamond_ready %}Ready{% else %}Optional{% endif %}</strong>
+          <small>{{ local_rerun_status.diamond_db_label }} DB</small>
+        </div>
+        <div>
+          <span>KofamScan</span>
+          <strong>{% if local_rerun_status.kofamscan_ready %}Ready{% else %}Optional{% endif %}</strong>
+          <small>KO / enzyme family</small>
+        </div>
+        <div>
+          <span>Folddisco</span>
+          <strong>{% if local_rerun_status.folddisco_ready %}Ready{% else %}Optional{% endif %}</strong>
+          <small>structural motif</small>
+        </div>
+        <div>
+          <span>Domain scans</span>
+          <strong>{% if local_rerun_status.interproscan_ready or local_rerun_status.pfam_ready or local_rerun_status.prosite_ready %}Ready{% else %}Optional{% endif %}</strong>
+          <small>InterPro / Pfam / PROSITE</small>
+        </div>
+      </div>
+      {% if local_rerun_status.blast_db_is_demo or local_rerun_status.foldseek_db_is_demo %}
+        <p class="demo-db-note">Demo-sized local databases are active. Production Swiss-Prot/TrEMBL and AFDB-SwissProt can be configured later.</p>
+      {% endif %}
+      <details class="config-details">
+        <summary>Show configured paths</summary>
+        <p><strong>BLAST binary:</strong> <code>{{ local_rerun_status.blast_bin }}</code></p>
+        <p><strong>BLAST DB:</strong> <code>{{ local_rerun_status.blast_db }}</code></p>
+        <p><strong>TrEMBL DB:</strong> <code>{{ local_rerun_status.trembl_db or "not configured" }}</code></p>
+        <p><strong>TrEMBL maps:</strong> <code>{{ local_rerun_status.trembl_ref_dir }}</code></p>
+        <p><strong>DIAMOND binary:</strong> <code>{{ local_rerun_status.diamond_bin }}</code></p>
+        <p><strong>DIAMOND DB:</strong> <code>{{ local_rerun_status.diamond_db }}</code></p>
+        <p><strong>KofamScan:</strong> <code>{{ local_rerun_status.kofamscan_bin }}</code></p>
+        <p><strong>KOfam profile dir:</strong> <code>{{ local_rerun_status.kofam_profile_dir }}</code></p>
+        <p><strong>KOfam KO list:</strong> <code>{{ local_rerun_status.kofam_ko_list }}</code></p>
+        <p><strong>Foldseek binary:</strong> <code>{{ local_rerun_status.foldseek_bin }}</code></p>
+        <p><strong>Foldseek DB:</strong> <code>{{ local_rerun_status.foldseek_db }}</code></p>
+        <p><strong>Folddisco binary:</strong> <code>{{ local_rerun_status.folddisco_bin }}</code></p>
+        <p><strong>Folddisco index:</strong> <code>{{ local_rerun_status.folddisco_index }}</code></p>
+        <p><strong>InterProScan:</strong> <code>{{ local_rerun_status.interproscan_bin }}</code></p>
+        <p><strong>Pfam HMM:</strong> <code>{{ local_rerun_status.pfam_hmm_path }}</code></p>
+        <p><strong>PROSITE patterns:</strong> <code>{{ local_rerun_status.prosite_patterns_path }}</code></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="job-builder" id="new-job">
+    <div class="section-heading-row">
+      <div>
+        <p class="eyebrow">New run</p>
+        <h1>Create a verification job</h1>
+        <p class="muted">Choose the bundled demo or upload SYNAPS outputs for a curator-style verification report.</p>
+      </div>
+    </div>
+    {% if demo_cases %}
+      <div class="panel demo-case-panel">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">Default demo</p>
+            <h2>10 classic test cases</h2>
+            <p class="muted">
+              These examples are selected to stress different decision paths: clear enzyme candidates,
+              partial EC evidence, ML-only proposals, non-enzyme functions, and conflicting EC options.
+            </p>
+          </div>
+          <span class="status-chip curation-review">curator-ready showcase</span>
+        </div>
+        <div class="demo-case-grid">
+          {% for case in demo_cases %}
+            <article class="demo-case-card">
+              <div class="demo-case-head">
+                <strong>{{ case.protein_id }}</strong>
+                <span>{{ case.evidence_label }}</span>
+              </div>
+              <p>{{ case.demo_category }}</p>
+              <div class="demo-case-meta">
+                <span>{{ case.tool_count }} tool(s)</span>
+                <span>{{ case.primary_ec }}</span>
+                <span>{{ case.essentiality_call }}</span>
+              </div>
+              <small>{{ case.why_selected }}</small>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+    <div class="grid two">
+      <form method="post" action="/jobs" class="panel form-panel">
+        <input type="hidden" name="use_example" value="1">
+        <input type="hidden" name="verifier_mode" value="{% if openai_key_present %}openai{% else %}mock{% endif %}">
+        <h2>Load Example Dataset</h2>
+        <p class="muted">Uses 10 curated SYNAPS demo cases from Helen's validation table.</p>
+        <label>Job name <input type="text" name="job_name" value="classic-10-demo"></label>
+        <label>Species <input type="text" name="species" value="Mycobacterium tuberculosis"></label>
+        <fieldset>
+          <legend>Selected tools</legend>
+          {% for tool, label in tools.items() %}
+            <label class="checkbox"><input type="checkbox" name="use_{{ tool }}" value="1" checked> {{ label }}</label>
+          {% endfor %}
+        </fieldset>
+        <p class="muted small-note">
+          Best for a quick showcase. The 10 cases cover strong evidence, weak evidence, ML-only candidates, non-enzyme functions, and conflicting EC candidates.
+        </p>
+        <fieldset>
+          <legend>Workflow routing</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="force_llm_adjudication" value="1">
+            Force LLM adjudication for every protein
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_external_api_evidence" value="1" checked>
+            Add lightweight external API evidence (UniProt, Rhea, InterPro, PROSITE, KEGG, QuickGO)
+          </label>
+          <p class="muted small-note">Leave unchecked for the optimized route: fast gate first, then LLM only for REVIEW/conflict cases.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Optional follow-up reruns</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_local_reruns" value="1" {% if local_rerun_status.ready %}checked{% endif %}>
+            Enable local follow-up reruns for REVIEW proteins
+          </label>
+          <label>
+            Follow-up rounds
+            <select name="max_followup_rounds">
+              <option value="3" selected>3 rounds (recommended)</option>
+              <option value="2">2 rounds (faster)</option>
+            </select>
+          </label>
+          <div class="grid two compact">
+            <label class="checkbox"><input type="checkbox" name="rerun_blast" value="1" checked> BLAST rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_trembl" value="1"> TrEMBL BLAST rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_diamond" value="1"> DIAMOND rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_kofamscan" value="1"> KofamScan</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_foldseek" value="1" checked> Foldseek rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_folddisco" value="1"> Folddisco motif rerun</label>
+          </div>
+          <p class="muted small-note">
+            For the built-in 10-case demo this is auto-enabled when BLAST/Foldseek are ready, so the report shows a real follow-up loop.
+            Missing optional commands/databases are reported as unavailable without failing the job.
+          </p>
+          {% if local_rerun_status.ready %}
+            <p class="rerun-ready-note">Local BLAST and Foldseek are configured. Reruns will only trigger for REVIEW proteins that still lack homology or structure support.</p>
+          {% else %}
+            <p class="muted small-note">Current status: {{ local_rerun_status.blast_message }}; {{ local_rerun_status.foldseek_message }}.</p>
+          {% endif %}
+        </fieldset>
+        <fieldset>
+          <legend>Optional domain / active-site scans</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_active_site_checks" value="1" checked>
+            Check UniProt active/binding-site conservation for REVIEW full-EC candidates
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_domain_scans" value="1">
+            Enable local domain and motif scans for REVIEW proteins
+          </label>
+          <div class="grid two compact">
+            <label class="checkbox"><input type="checkbox" name="scan_interproscan" value="1" checked> InterProScan</label>
+            <label class="checkbox"><input type="checkbox" name="scan_pfam" value="1"> Pfam HMM</label>
+            <label class="checkbox"><input type="checkbox" name="scan_prosite" value="1"> PROSITE motif scan</label>
+          </div>
+          <p class="muted small-note">The UniProt check maps curated active/binding-site residues from supporting BLAST/Foldseek/ProTrek hits back to the query. Missing features/tools are recorded as unavailable, not fatal.</p>
+        </fieldset>
+        <button type="submit">Load example dataset</button>
+      </form>
+
+      <form method="post" action="/jobs" enctype="multipart/form-data" class="panel form-panel">
+        <h2>Upload Inputs</h2>
+        <label>Job name <input type="text" name="job_name" value=""></label>
+        <label>Species <input type="text" name="species" value="multispecies"></label>
+        <label>Verifier mode
+          <select name="verifier_mode">
+            <option value="openai" {% if openai_key_present %}selected{% endif %}>OpenAI</option>
+            <option value="mock" {% if not openai_key_present %}selected{% endif %}>Mock verifier</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Selected tools</legend>
+          {% for tool, label in tools.items() %}
+            <label class="checkbox"><input type="checkbox" name="use_{{ tool }}" value="1"> {{ label }}</label>
+          {% endfor %}
+        </fieldset>
+        <fieldset>
+          <legend>Workflow routing</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="force_llm_adjudication" value="1">
+            Force LLM adjudication for every protein
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_external_api_evidence" value="1" checked>
+            Add lightweight external API evidence (UniProt, Rhea, InterPro, PROSITE, KEGG, QuickGO)
+          </label>
+          <p class="muted small-note">Leave unchecked for the optimized route: fast gate first, then LLM only for REVIEW/conflict cases.</p>
+        </fieldset>
+        <label>Compiled annotations JSON / SYNAPS validation TSV <input type="file" name="compiled_json_file" accept=".json,.tsv,.csv,.txt"></label>
+        <label>Protein ID map JSON <input type="file" name="mapping_file" accept=".json"></label>
+        <label>Enzyme IDs TXT (optional) <input type="file" name="enzyme_ids_file" accept=".txt"></label>
+        <label>Expert reference TSV/CSV (optional) <input type="file" name="expert_reference_file" accept=".tsv,.csv,.txt"></label>
+        <p class="muted small-note">
+          Optional benchmark table for Helen/manual comparison.
+          <a href="/expert_reference_template.tsv">Download template</a>.
+        </p>
+        <p class="muted small-note">
+          Helen-style validation TSVs with columns such as <code>ORF ID</code>, <code>Final Call</code>, and <code>SYNAPS Result</code>
+          can be uploaded through the compiled annotations field above.
+        </p>
+        <div class="grid two compact">
+          <label>BLAST TSV <input type="file" name="blast_file" accept=".tsv"></label>
+          <label>Foldseek TSV <input type="file" name="foldseek_file" accept=".tsv"></label>
+          <label>DeepGO-SE TSV <input type="file" name="deepgose_file" accept=".tsv"></label>
+          <label>ProteInfer TSV <input type="file" name="proteinfer_file" accept=".tsv"></label>
+          <label>ProTrek TSV <input type="file" name="protrek_file" accept=".tsv"></label>
+          <label>CLEAN CSV <input type="file" name="clean_file" accept=".csv"></label>
+        </div>
+        <p class="muted small-note">
+          Select only the tools you want the verifier to consider. The result page will compare their evidence and show how each tool influenced the final call.
+        </p>
+        <fieldset>
+          <legend>Optional follow-up reruns</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_local_reruns" value="1">
+            Enable local follow-up reruns for REVIEW proteins
+          </label>
+          <label>
+            Follow-up rounds
+            <select name="max_followup_rounds">
+              <option value="3" selected>3 rounds (recommended)</option>
+              <option value="2">2 rounds (faster)</option>
+            </select>
+          </label>
+          <div class="grid two compact">
+            <label class="checkbox"><input type="checkbox" name="rerun_blast" value="1" checked> BLAST rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_trembl" value="1"> TrEMBL BLAST rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_diamond" value="1"> DIAMOND rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_kofamscan" value="1"> KofamScan</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_foldseek" value="1" checked> Foldseek rerun</label>
+            <label class="checkbox"><input type="checkbox" name="rerun_folddisco" value="1"> Folddisco motif rerun</label>
+          </div>
+          <p class="muted small-note">Requires local binaries and databases. This is best for follow-up runs, not lightweight demos.</p>
+          {% if local_rerun_status.ready %}
+            <p class="rerun-ready-note">Local BLAST and Foldseek are configured. Reruns will only trigger for REVIEW proteins that still lack homology or structure support.</p>
+          {% else %}
+            <p class="muted small-note">Current status: {{ local_rerun_status.blast_message }}; {{ local_rerun_status.foldseek_message }}.</p>
+          {% endif %}
+        </fieldset>
+        <fieldset>
+          <legend>Optional domain / active-site scans</legend>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_active_site_checks" value="1" checked>
+            Check UniProt active/binding-site conservation for REVIEW full-EC candidates
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="enable_domain_scans" value="1">
+            Enable local domain and motif scans for REVIEW proteins
+          </label>
+          <div class="grid two compact">
+            <label class="checkbox"><input type="checkbox" name="scan_interproscan" value="1" checked> InterProScan</label>
+            <label class="checkbox"><input type="checkbox" name="scan_pfam" value="1"> Pfam HMM</label>
+            <label class="checkbox"><input type="checkbox" name="scan_prosite" value="1"> PROSITE motif scan</label>
+          </div>
+          <p class="muted small-note">Use UniProt feature conservation for existing BLAST/Foldseek/ProTrek hits; use local scans when SYNAPS outputs do not already include Pfam/InterPro/PROSITE or active-site hints.</p>
+        </fieldset>
+        <button type="submit">Create verification job</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

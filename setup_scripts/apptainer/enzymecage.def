@@ -1,0 +1,127 @@
+Bootstrap: docker
+From: nvidia/cuda:12.4.1-base-ubuntu22.04
+
+%setup
+    # create mount points from $APPTAINER_BINDPATH if set on the build host,
+    # APPTAINER_BINDPATH format: src[:dest[:opts]],src2[:dest2],...
+    if [ -n "${APPTAINER_BINDPATH}" ]; then
+        echo "${APPTAINER_BINDPATH}" | tr ',' '\n' | while IFS= read -r entry; do
+            # strip any options field (third colon-delimited token)
+            dest=$(echo "${entry}" | cut -d: -f2)
+            # if no colon, destination == source
+            [ -z "${dest}" ] && dest=$(echo "${entry}" | cut -d: -f1)
+            mkdir -p "${APPTAINER_ROOTFS}${dest}"
+        done
+    fi
+%post
+# install build deps
+apt-get -q update
+DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
+    git \
+    wget \
+    curl \
+    unzip \
+    python3 \
+    python3-dev \
+    build-essential \
+    software-properties-common \
+    libgomp1
+
+# install uv to /usr/local/bin
+curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/usr/local/bin sh
+
+# create virtual environment with Python 3.10
+uv venv /opt/venv --python 3.10
+export VIRTUAL_ENV=/opt/venv
+export PATH="/opt/venv/bin:$PATH"
+
+# install PyTorch 2.2.0 with CUDA 12.1 support
+uv pip install torch==2.2.0 torchvision --index-url https://download.pytorch.org/whl/cu121
+
+# install PyTorch Geometric and extensions
+uv pip install \
+    torch-scatter \
+    torch-cluster \
+    torch-sparse \
+    torch-geometric \
+    --find-links https://data.pyg.org/whl/torch-2.2.0+cu121.html
+
+# install ESM protein language model
+uv pip install esm==3.1.1
+
+# install RDKit
+uv pip install rdkit==2022.9.5
+
+# install remaining dependencies
+uv pip install \
+    pyyaml==6.0.2 \
+    tqdm==4.66.2 \
+    ase==3.22.1 \
+    biopython==1.83 \
+    drfp==0.3.6 \
+    mlcrate==0.2.0 \
+    rxn-chem-utils==1.5.0 \
+    transformers==4.24.0 \
+    gdown 
+
+# install MMseqs2 v15.6f452 binary 
+wget -q https://github.com/soedinglab/MMseqs2/releases/download/15-6f452/mmseqs-linux-avx2.tar.gz \
+    -O /tmp/mmseqs2.tar.gz
+tar -xzf /tmp/mmseqs2.tar.gz -C /opt/
+rm /tmp/mmseqs2.tar.gz
+# binary is at /opt/mmseqs/bin/mmseqs
+
+# clone EnzymeCAGE repository
+git clone https://github.com/GENTEL-lab/EnzymeCAGE.git /EnzymeCAGE && cd /EnzymeCAGE && git checkout aee7a73
+
+# Edit scripts to use pathlib instead of setuptools to avoid dependency errors
+# batched_mapper.py: swap import
+sed -i 's/^import pkg_resources$/from pathlib import Path/' feature/pkgs/rxnmapper/batched_mapper.py
+# batched_mapper.py: replace 3-line resource_filename() call
+sed -i '/pkg_resources\.resource_filename(/{N;N;s/.*pkg_resources\.resource_filename(\n.*\n.*/            model_path = str(Path(__file__).parent \/ "models\/transformers\/albert_heads_8_uspto_all_1310k")/}' feature/pkgs/rxnmapper/batched_mapper.py
+# core.py: swap import
+sed -i 's/^import pkg_resources$/from pathlib import Path/' feature/pkgs/rxnmapper/core.py
+# core.py: replace 3-line resource_filename() call (nested inside config.get)
+sed -i '/pkg_resources\.resource_filename(/{N;N;s/.*pkg_resources\.resource_filename(\n.*\n.*/            str(Path(__file__).parent \/ "models\/transformers\/albert_heads_8_uspto_all_1310k"),/}' feature/pkgs/rxnmapper/core.py
+
+# download dataset and checkpoints from Google Drive
+gdown --id 1IcuoqpEGhKdLAG9zorKEHQ9RDXSgU3_C -O dataset.zip
+gdown --id 1LLsS_MMKEbFpU2iIOF9ro46cO86S-SCt -O checkpoints.zip
+unzip dataset.zip && rm dataset.zip
+unzip checkpoints.zip && rm checkpoints.zip
+
+# cleanup
+apt-get autoremove -y
+apt-get clean
+
+# persist environment
+echo 'export VIRTUAL_ENV=/opt/venv' >> $APPTAINER_ENVIRONMENT
+echo 'export PATH="/opt/venv/bin:/opt/mmseqs/bin:$PATH"' >> $APPTAINER_ENVIRONMENT
+
+%runscript
+    cd /EnzymeCAGE
+    if [ $# -eq 0 ]; then
+        exec /bin/bash --norc
+    else
+        exec "$@"
+    fi
+
+%labels
+    Version 1.0.0
+    Description "Apptainer container for EnzymeCAGE enzyme-catalyzed reaction prediction with CUDA 12.4"
+
+%help
+    EnzymeCAGE container for enzyme function and reaction prediction.
+
+    Dataset and checkpoints are downloaded during build to /EnzymeCAGE.
+    If you need to re-download them manually, run inside the container:
+      cd /EnzymeCAGE
+      gdown --id 1IcuoqpEGhKdLAG9zorKEHQ9RDXSgU3_C -O dataset.zip
+      gdown --id 1LLsS_MMKEbFpU2iIOF9ro46cO86S-SCt -O checkpoints.zip
+      unzip dataset.zip && unzip checkpoints.zip
+
+
+    Usage:
+      apptainer --nv shell enzymecage.sif
+      apptainer exec enzymecage.sif python <script.py>
+      apptainer run enzymecage.sif <command>

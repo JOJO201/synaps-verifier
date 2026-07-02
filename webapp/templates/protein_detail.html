@@ -1,0 +1,715 @@
+{% extends "base.html" %}
+{% block title %}{{ protein.protein_id }} | SYNAPS Web Verifier{% endblock %}
+{% block content %}
+  <section class="showcase-page">
+    <div class="protein-hero">
+      <div>
+        <a class="back-link" href="/jobs/{{ job.id }}">Back to overview</a>
+        <p class="eyebrow">Protein curation result</p>
+        <h1>{{ protein.protein_id }}</h1>
+        <p class="hero-summary">{{ protein.display_decision_summary or protein.final_decision_summary or protein.overall_rationale }}</p>
+      </div>
+      <div class="decision-card curation-{{ (protein.display_curation_decision or protein.curation_decision or 'REVIEW')|lower }}">
+        <span class="decision-label">Curation decision</span>
+        <strong>{{ protein.display_curation_decision or protein.curation_decision or "REVIEW" }}</strong>
+        <span>
+          {% set display_status = protein.display_biological_call_status or protein.biological_call_status %}
+          {% if display_status == "sealed" %}Sealed annotation
+          {% elif display_status == "candidate_proposed" %}Candidate proposed
+          {% elif display_status == "rejected" %}Rejected candidate
+          {% elif display_status == "no_call" %}No-call
+          {% else %}{{ protein.curation_route or "weak_or_no_match" }}{% endif %}
+        </span>
+      </div>
+    </div>
+
+    {% if is_partial_result %}
+      <div class="alert info-alert">
+        Partial result while job is still running. This protein has finished, but the overall job is not done yet.
+      </div>
+    {% endif %}
+
+    {% if protein.verification_warning %}
+      <div class="alert info-alert">
+        <strong>Verifier warning:</strong> {{ protein.verification_warning }}
+      </div>
+    {% endif %}
+
+    {% if protein.input_metadata %}
+      <details class="accordion-card full-width low-priority-details">
+        <summary>Input metadata</summary>
+        <div class="summary-strip compact">
+          {% if protein.input_metadata.essentiality_call %}
+            <div>
+              <span>Essentiality label</span>
+              <strong>{{ protein.input_metadata.essentiality_call }}</strong>
+            </div>
+          {% endif %}
+          {% if protein.input_metadata.input_name %}
+            <div>
+              <span>Name</span>
+              <strong>{{ protein.input_metadata.input_name }}</strong>
+            </div>
+          {% endif %}
+          {% if protein.input_metadata.input_description %}
+            <div>
+              <span>Original description</span>
+              <strong>{{ protein.input_metadata.input_description }}</strong>
+            </div>
+          {% endif %}
+        </div>
+      </details>
+    {% endif %}
+
+    <h2>Final Decision</h2>
+    <div class="decision-highlight-grid">
+      <article class="decision-highlight-card primary">
+        <span>Primary EC result</span>
+        <strong>{{ protein.display_final_call or protein.final_call }}</strong>
+        <small>{{ protein.display_final_call_type or protein.final_call_type }}</small>
+        {% if protein.specific_ec_candidates %}
+          <p class="muted small-note">Candidate ECs: {{ protein.specific_ec_candidates[:3] | map(attribute="ec_id") | join(", ") }}</p>
+        {% endif %}
+      </article>
+      <article class="decision-highlight-card">
+        <span>Biological status</span>
+        <strong>
+          {% set display_status = protein.display_biological_call_status or protein.biological_call_status %}
+          {% if display_status == "sealed" %}Sealed annotation
+          {% elif display_status == "candidate_proposed" %}Candidate proposed
+          {% elif display_status == "rejected" %}Rejected candidate
+          {% elif display_status == "no_call" %}No-call
+          {% else %}{{ protein.status }}{% endif %}
+        </strong>
+        <small>{{ protein.annotation_output_label or protein.annotation_output_class }}</small>
+      </article>
+      <article class="decision-highlight-card">
+        <span>Confidence</span>
+        <strong>{{ protein.confidence }}</strong>
+        <small>{{ protein.evidence_tier or "insufficient" }}</small>
+      </article>
+      <article class="decision-highlight-card">
+        <span>Follow-up</span>
+        <strong>{% if protein.followup_triggered %}Triggered{% else %}Not triggered{% endif %}</strong>
+        <small>{{ protein.followup_decision_change or "No follow-up change" }}</small>
+      </article>
+    </div>
+
+    <details class="accordion-card full-width low-priority-details">
+      <summary>Technical status fields</summary>
+      <div class="summary-strip compact">
+        <div>
+          <span>Evidence tier</span>
+          <strong>{{ protein.evidence_tier or "insufficient" }}</strong>
+        </div>
+        <div>
+          <span>Reaction check</span>
+          <strong>{{ protein.reaction_check_status or "not_evaluated" }}</strong>
+        </div>
+        <div>
+          <span>Workflow route</span>
+          <strong>{{ protein.workflow_route }}</strong>
+        </div>
+        <div>
+          <span>LLM used</span>
+          <strong>{% if protein.llm_adjudication_used %}yes{% else %}no{% endif %}</strong>
+        </div>
+      </div>
+    </details>
+
+    <div class="panel clean-panel">
+      <p><strong>Compatibility status:</strong> {{ protein.status }} · <strong>Displayed output type:</strong> {{ protein.display_final_call_type or protein.final_call_type }}</p>
+      <p><strong>Why this decision:</strong> {{ protein.final_decision_reason or protein.overall_rationale }}</p>
+      <p><strong>Seal provenance:</strong> {{ protein.seal_reason_summary or "Not sealed; remaining evidence gates require review." }}</p>
+      <p><strong>Confidence logic:</strong> {{ protein.confidence_reason or "Not available." }}</p>
+      <p><strong>Reaction-level logic:</strong> {{ protein.reaction_check_reason or "Not evaluated." }}</p>
+      {% if protein.evidence_provenance %}
+        <div class="provenance-strip">
+          {% for item in protein.evidence_provenance %}
+            <span>{{ item }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <details class="accordion-card full-width low-priority-details">
+        <summary>Reaction, domain, and motif details</summary>
+      {% if protein.reaction_evidence %}
+        <div class="reaction-evidence-grid">
+          {% for reaction in protein.reaction_evidence[:3] %}
+            <article class="mini-card">
+              <h3>{{ reaction.ec_id }}{% if reaction.ec_name %} · {{ reaction.ec_name }}{% endif %}</h3>
+              {% if reaction.reaction_equations %}
+                <p><strong>Reaction:</strong> {{ reaction.reaction_equations[0] }}</p>
+              {% endif %}
+              {% if reaction.rhea_ids %}
+                <p class="muted"><strong>Rhea:</strong> {{ reaction.rhea_ids | join(", ") }}</p>
+              {% endif %}
+              {% if reaction.substrates %}
+                <p class="muted"><strong>Substrate context:</strong> {{ reaction.substrates | join(", ") }}</p>
+              {% endif %}
+              {% if reaction.cofactors %}
+                <p class="muted"><strong>Cofactor context:</strong> {{ reaction.cofactors | join(", ") }}</p>
+              {% endif %}
+              {% if reaction.active_site_motifs %}
+                <p class="muted"><strong>Active-site / motif hints:</strong> {{ reaction.active_site_motifs | join(", ") }}</p>
+              {% else %}
+                <p class="muted"><strong>Active-site / motif hints:</strong> not evaluated in current local evidence.</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if protein.domain_evidence %}
+        <h3>Domain / Motif Evidence</h3>
+        <div class="reaction-evidence-grid">
+          {% for domain in protein.domain_evidence[:4] %}
+            <article class="mini-card">
+              <h3>{{ domain.domain_id or domain.domain_name or domain.evidence_type }}</h3>
+              <p>{{ domain.evidence_summary or "Domain or motif evidence was captured." }}</p>
+              <p class="muted"><strong>Source:</strong> {{ domain.source or "selected outputs" }}</p>
+              <p class="muted"><strong>Evidence type:</strong> {{ domain.evidence_type }}</p>
+              <p class="muted"><strong>Supports final call:</strong> {{ domain.supports_final_call }}</p>
+              {% if domain.active_site_motifs %}
+                <p class="muted"><strong>Motif hints:</strong> {{ domain.active_site_motifs | join(", ") }}</p>
+              {% endif %}
+              {% if domain.catalytic_residue_hints %}
+                <p class="muted"><strong>Catalytic-residue hints:</strong> {{ domain.catalytic_residue_hints | join(", ") }}</p>
+              {% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if not protein.reaction_evidence and not protein.domain_evidence %}
+        <p class="muted">No reaction/domain/motif evidence was recorded for this protein.</p>
+      {% endif %}
+      </details>
+      <details class="accordion-card full-width priority-details" open>
+      <summary>Ranked specific EC candidate options</summary>
+      <p class="muted small-note">
+        These are concrete EC hypotheses for follow-up. If the result is uncertain, use this shortlist rather than a broad activity label.
+      </p>
+      {% if protein.specific_ec_candidates %}
+        <div class="candidate-grid">
+          {% for candidate in protein.specific_ec_candidates %}
+            <article class="mini-card candidate-card">
+              <h3>{{ candidate.ec_id }}{% if candidate.name %} · {{ candidate.name }}{% endif %}</h3>
+              <p><strong>Confidence:</strong> {{ candidate.confidence }}</p>
+              {% if candidate.evidence_basis %}
+                <p class="muted"><strong>Basis:</strong> {{ candidate.evidence_basis | join("; ") }}</p>
+              {% endif %}
+              <p class="muted"><strong>Caveat:</strong> {{ candidate.caveat }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted">No specific EC candidate could be proposed from the selected evidence.</p>
+      {% endif %}
+      </details>
+    </div>
+
+    <details class="accordion-card full-width priority-details" open>
+    <summary>Decision Path and gates</summary>
+    <div class="panel clean-panel nested-panel">
+      <p class="muted">
+        This follows the curation decision tree: curated homology first, then structure/model support,
+        then specificity, reaction-level evidence, external knowledge, and finally SEAL / REVIEW / REJECT.
+      </p>
+      <div class="decision-tree-diagram">
+        <div class="tree-node">
+          <span>1. Tool evidence</span>
+          <strong>{{ protein.display_final_call or protein.final_call }}</strong>
+          <small>{{ protein.display_final_call_type or protein.final_call_type }}</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node">
+          <span>2. Homology / structure gate</span>
+          <strong>{{ protein.evidence_tier or "insufficient" }}</strong>
+          <small>{{ protein.curation_route or "weak_or_no_match" }}</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node">
+          <span>3. Reaction gate</span>
+          <strong>{{ protein.reaction_check_status or "not_evaluated" }}</strong>
+          <small>full EC only</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node">
+          <span>4. External knowledge</span>
+          <strong>{{ protein.literature_support_level or "none" }}</strong>
+          <small>{{ protein.document_evidence|length }} document item(s)</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node outcome curation-{{ (protein.display_curation_decision or protein.curation_decision or 'REVIEW')|lower }}">
+          <span>5. Curator outcome</span>
+          <strong>{{ protein.display_curation_decision or protein.curation_decision or "REVIEW" }}</strong>
+          <small>
+            {% set display_status = protein.display_biological_call_status or protein.biological_call_status %}
+            {% if display_status == "sealed" %}Sealed annotation
+            {% elif display_status == "candidate_proposed" %}Candidate proposed
+            {% elif display_status == "rejected" %}Rejected candidate
+            {% elif display_status == "no_call" %}No-call
+            {% else %}{{ protein.status }}{% endif %}
+          </small>
+        </div>
+      </div>
+      {% if protein.decision_path %}
+        <h3>Step-by-step route</h3>
+        <ol class="decision-path">
+          {% for item in protein.display_decision_path or protein.decision_path %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="muted">No explicit decision path was recorded for this result.</p>
+      {% endif %}
+    </div>
+    </details>
+
+    <details class="accordion-card full-width priority-details" {% if protein.followup_triggered %}open{% endif %}>
+    <summary>Follow-up Verification Loop</summary>
+    <div class="panel clean-panel nested-panel">
+      <p class="muted">
+        This section shows whether a REVIEW result triggered bounded local follow-up rounds using existing SYNAPS evidence
+        such as unfiltered BLAST/Foldseek hits, optional local BLAST/Foldseek reruns, EC/Rhea reaction context,
+        and domain/family signals. Each new round uses the previous verifier feedback to choose the next targeted action.
+      </p>
+      <div class="followup-flow">
+        <div class="tree-node">
+          <span>Round 1</span>
+          <strong>{{ protein.initial_curation_decision or protein.curation_decision }}</strong>
+          <small>{{ protein.initial_final_call or protein.final_call }} · {{ protein.initial_confidence or protein.confidence }}</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node">
+          <span>Local follow-up</span>
+          <strong>{% if protein.followup_triggered %}Triggered{% else %}Not triggered{% endif %}</strong>
+          <small>{{ protein.followup_action_count or 0 }} action(s), {{ protein.followup_evidence_count or 0 }} evidence item(s)</small>
+        </div>
+        <div class="tree-arrow">→</div>
+        <div class="tree-node outcome curation-{{ (protein.display_curation_decision or protein.curation_decision or 'REVIEW')|lower }}">
+          <span>Final round</span>
+          <strong>{{ protein.display_curation_decision or protein.curation_decision }}</strong>
+          <small>{{ protein.display_final_call or protein.final_call }} · {{ protein.confidence }}</small>
+        </div>
+      </div>
+      {% if protein.followup_round_summaries %}
+        <h3>Round timeline</h3>
+        <ol class="decision-path">
+          {% for item in protein.followup_round_summaries %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+      <div class="before-after-panel">
+        <div>
+          <span>Before</span>
+          <strong>{{ protein.followup_round1_summary }}</strong>
+        </div>
+        <div>
+          <span>Evidence added</span>
+          {% if protein.followup_added_evidence_summary %}
+            <ul>
+              {% for item in protein.followup_added_evidence_summary[:4] %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">No new evidence was added.</p>
+          {% endif %}
+        </div>
+        <div>
+          <span>After</span>
+          <strong>{{ protein.followup_round2_summary }}</strong>
+        </div>
+      </div>
+      <p><strong>Loop summary:</strong> {{ protein.followup_summary }}</p>
+      <p><strong>Decision change:</strong> {{ protein.followup_decision_change }}</p>
+      <p><strong>Local rerun runtime:</strong> {{ protein.followup_rerun_runtime_seconds or 0 }}s</p>
+      <div class="evidence-grid followup-explain-grid">
+        <article class="evidence-card neutral">
+          <h3>Candidate-level evidence</h3>
+          {% if protein.followup_candidate_evidence_summary %}
+            <ul>
+              {% for item in protein.followup_candidate_evidence_summary[:5] %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">No candidate-level evidence was added by follow-up.</p>
+          {% endif %}
+        </article>
+        <article class="evidence-card positive">
+          <h3>Seal-grade evidence</h3>
+          {% if protein.followup_seal_grade_evidence_summary %}
+            <ul>
+              {% for item in protein.followup_seal_grade_evidence_summary[:5] %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">No follow-up evidence crossed the stricter seal-grade gates.</p>
+          {% endif %}
+        </article>
+        <article class="evidence-card caution">
+          <h3>Why not improved</h3>
+          {% if protein.followup_no_improvement_reasons %}
+            <ul>
+              {% for item in protein.followup_no_improvement_reasons[:5] %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">Follow-up changed the decision or no blocking reason was recorded.</p>
+          {% endif %}
+        </article>
+        <article class="evidence-card warning">
+          <h3>Remaining gates</h3>
+          {% if protein.followup_remaining_gates %}
+            <ul>
+              {% for item in protein.followup_remaining_gates[:5] %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="muted">No remaining follow-up gate was recorded.</p>
+          {% endif %}
+        </article>
+      </div>
+      {% if protein.followup_actions %}
+        <h3>Actions attempted</h3>
+        <div class="followup-action-grid">
+          {% for action in protein.followup_actions %}
+            <article class="followup-card followup-{{ action.status }}">
+              <div class="source-card-head">
+                <strong>{{ action.action_type | replace("_", " ") }}</strong>
+                <span>Round {{ action.round_number or "?" }} · {{ action.status }}</span>
+              </div>
+              <p>{{ action.summary }}</p>
+              {% if action.trigger %}<p class="muted"><strong>Trigger:</strong> {{ action.trigger }}</p>{% endif %}
+              {% if action.rerun_profile %}
+                <p class="muted"><strong>LLM-guided profile:</strong> {{ action.rerun_profile }}</p>
+                {% if action.rerun_profile_reason %}<p class="muted"><strong>Profile reason:</strong> {{ action.rerun_profile_reason }}</p>{% endif %}
+              {% endif %}
+              {% if action.llm_feedback_used %}
+                <details>
+                  <summary>Verifier feedback used</summary>
+                  <ul>
+                    {% for feedback in action.llm_feedback_used %}
+                      <li>{{ feedback }}</li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
+              {% if action.rerun_parameters %}
+                <details>
+                  <summary>Parameters / details</summary>
+                  <pre>{{ action.rerun_parameters }}</pre>
+                </details>
+              {% endif %}
+              {% if action.input_source %}<p class="muted"><strong>Input:</strong> {{ action.input_source }}</p>{% endif %}
+              {% if action.command_summary %}<p class="muted"><strong>Command:</strong> <code>{{ action.command_summary }}</code></p>{% endif %}
+              {% if action.new_hits_count %}<p class="muted"><strong>New hits:</strong> {{ action.new_hits_count }}</p>{% endif %}
+              {% if action.top_hit_summary %}<p class="muted"><strong>Top hit:</strong> {{ action.top_hit_summary }}</p>{% endif %}
+              {% if action.runtime_seconds %}<p class="muted"><strong>Runtime:</strong> {{ action.runtime_seconds }}s</p>{% endif %}
+              {% if action.output_files %}
+                <details>
+                  <summary>Output files</summary>
+                  <ul>
+                    {% for output_file in action.output_files %}
+                      <li><code>{{ output_file }}</code></li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
+              {% if action.next_tool_if_unresolved %}<p class="muted"><strong>If unresolved:</strong> {{ action.next_tool_if_unresolved }}</p>{% endif %}
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if protein.followup_evidence %}
+        <h3>Evidence added or captured</h3>
+        <ul>
+          {% for item in protein.followup_evidence %}
+            <li>
+              <strong>{{ item.source }}:</strong> {{ item.summary }}
+              {% if item.candidate_call %}<span class="muted">({{ item.candidate_call }})</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    </details>
+
+    <h2>Evidence Snapshot</h2>
+    <div class="evidence-grid">
+      <article class="evidence-card positive">
+        <h3>Supports</h3>
+        {% if protein.decisive_evidence %}
+          <ul>
+            {% for item in protein.decisive_evidence[:3] %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No decisive evidence recorded.</p>
+        {% endif %}
+      </article>
+      <article class="evidence-card caution">
+        <h3>Limits</h3>
+        {% if protein.evidence_gaps %}
+          <ul>
+            {% for item in protein.evidence_gaps[:3] %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No major evidence gaps recorded.</p>
+        {% endif %}
+      </article>
+      <article class="evidence-card warning">
+        <h3>Conflicts</h3>
+        {% if protein.conflicting_evidence %}
+          <ul>
+            {% for item in protein.conflicting_evidence[:3] %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No material conflicts recorded.</p>
+        {% endif %}
+      </article>
+      <article class="evidence-card neutral">
+        <h3>External knowledge</h3>
+        <p><strong>Abstracts:</strong> {{ protein.literature_support_level or "none" }}</p>
+        <p><strong>Documents / curated pages:</strong> {{ protein.document_support_summary or "No document-level conclusion evidence was retrieved." }}</p>
+      </article>
+    </div>
+
+    <h2>Curation Checks</h2>
+    <div class="accordion-grid">
+      <details class="accordion-card">
+        <summary>Passed checks</summary>
+        {% if protein.passed_checks %}
+          <ul>
+            {% for item in protein.passed_checks %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No checks passed strongly enough to record.</p>
+        {% endif %}
+      </details>
+      <details class="accordion-card">
+        <summary>Failed checks</summary>
+        {% if protein.failed_checks %}
+          <ul>
+            {% for item in protein.failed_checks %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No failed checks recorded.</p>
+        {% endif %}
+      </details>
+      <details class="accordion-card">
+        <summary>Not evaluated</summary>
+        {% if protein.not_evaluated_checks %}
+          <ul>
+            {% for item in protein.not_evaluated_checks %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">All planned V1 checks were evaluated.</p>
+        {% endif %}
+      </details>
+      <details class="accordion-card">
+        <summary>REVIEW reason categories</summary>
+        {% if protein.review_reason_labels %}
+          <ul>
+            {% for item in protein.review_reason_labels %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No REVIEW reason categories recorded. SEAL/REJECT calls normally do not need these categories.</p>
+        {% endif %}
+      </details>
+      <details class="accordion-card" open>
+        <summary>Recommended next actions</summary>
+        {% if protein.recommended_next_actions %}
+          <ul>
+            {% for item in protein.recommended_next_actions %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">No follow-up actions recorded.</p>
+        {% endif %}
+      </details>
+    </div>
+
+    <details class="accordion-card full-width low-priority-details">
+    <summary>Curator Feedback</summary>
+    <div class="panel clean-panel nested-panel">
+      <p class="muted">Curators can mark whether this result looks right and request a follow-up tool. These notes are saved with the job and can later be used to refine rules.</p>
+      <form method="post" action="/jobs/{{ job.id }}/proteins/{{ protein.protein_id }}/feedback" class="feedback-form">
+        <label>
+          Reviewer
+          <input type="text" name="reviewer" placeholder="Name or initials">
+        </label>
+        <label>
+          Verdict
+          <select name="verdict">
+            <option value="agree">Agree</option>
+            <option value="disagree">Disagree</option>
+            <option value="needs_tool">Needs tool</option>
+          </select>
+        </label>
+        <label>
+          Requested tool
+          <input type="text" name="requested_tool" placeholder="e.g. InterProScan, active-site comparison">
+        </label>
+        <label class="full-width-field">
+          Notes
+          <textarea name="notes" rows="3" placeholder="Why agree/disagree, or what evidence should be added next"></textarea>
+        </label>
+        <button class="button" type="submit">Save feedback</button>
+      </form>
+      {% if feedback_items %}
+        <h3>Saved feedback</h3>
+        <ul>
+          {% for item in feedback_items %}
+            <li>
+              <strong>{{ item.verdict }}</strong>
+              {% if item.reviewer %}by {{ item.reviewer }}{% endif %}
+              {% if item.requested_tool %} · requested tool: {{ item.requested_tool }}{% endif %}
+              {% if item.notes %}<p class="muted">{{ item.notes }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No curator feedback has been saved for this protein yet.</p>
+      {% endif %}
+    </div>
+    </details>
+
+    <details class="accordion-card full-width">
+    <summary>Per-tool Analysis</summary>
+    <div class="panel clean-panel table-panel nested-panel">
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Top call</th>
+            <th>Verdict</th>
+            <th>Supports final?</th>
+            <th>Interpretation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in protein.tool_verdicts %}
+            <tr>
+              <td><strong>{{ item.tool }}</strong></td>
+              <td>{{ item.tool_top_call }}</td>
+              <td><span class="status-chip verdict-{{ item.tool_verdict }}">{{ item.tool_verdict }}</span></td>
+              <td>{{ item.tool_supports_final_call or "no" }}</td>
+              <td>{{ item.tool_analysis_summary or item.tool_rationale }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <details class="accordion-card full-width">
+      <summary>External Knowledge Evidence</summary>
+      <div class="external-knowledge-intro">
+        <p>
+          <strong>What this means:</strong> abstracts and public/curated documents are both external knowledge.
+          Abstracts come mainly from Europe PMC / PubMed. Document evidence comes from curated pages such as
+          UniProt, InterPro, Pfam/PROSITE, and low-priority public knowledge sources such as Wikipedia.
+        </p>
+        <p class="muted">
+          These sources can support or weaken an existing candidate, but they cannot create a new EC call by themselves.
+        </p>
+        <div class="external-summary-grid">
+          <div>
+            <span>Abstract conclusion</span>
+            <p>{{ protein.abstract_support_summary or protein.literature_reason or "No abstract-backed conclusion was available." }}</p>
+          </div>
+          <div>
+            <span>Document conclusion</span>
+            <p>{{ protein.document_support_summary or "No document-level conclusion was available." }}</p>
+          </div>
+          <div>
+            <span>Limits / gaps</span>
+            <p>
+              {% set abstract_gaps = protein.abstract_gaps or [] %}
+              {% set document_gaps = protein.document_gaps or [] %}
+              {% if abstract_gaps or document_gaps %}
+                {{ (abstract_gaps + document_gaps)[:2] | join(" ") }}
+              {% else %}
+                No external-knowledge gaps were recorded.
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="external-source-list">
+        {% if protein.display_literature_evidence %}
+          {% for item in protein.display_literature_evidence %}
+            <article class="source-card">
+              <div class="source-card-head">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.source }} · {{ item.evidence_type }}</span>
+              </div>
+              <div class="source-conclusion">
+                <span>Relevant conclusion</span>
+                <p>{{ item.display_conclusion }}</p>
+              </div>
+              <p class="source-excerpt">{{ item.display_excerpt or item.abstract_excerpt or "No excerpt captured." }}</p>
+              <p class="muted">Query: {{ item.query_used or "n/a" }}</p>
+              <a href="{{ item.url }}" target="_blank" rel="noreferrer">Open source</a>
+            </article>
+          {% endfor %}
+        {% endif %}
+        {% if protein.display_document_evidence %}
+          {% for item in protein.display_document_evidence %}
+            <article class="source-card">
+              <div class="source-card-head">
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.source }} · {{ item.support_level }}</span>
+              </div>
+              <div class="source-conclusion">
+                <span>Relevant conclusion</span>
+                <p>{{ item.display_conclusion }}</p>
+              </div>
+              <p class="source-excerpt">{{ item.display_excerpt or item.conclusion_excerpt or item.function_claim or "No excerpt captured." }}</p>
+              <p class="muted">Query: {{ item.query_used or "n/a" }}</p>
+              <a href="{{ item.url }}" target="_blank" rel="noreferrer">Open document</a>
+            </article>
+          {% endfor %}
+        {% endif %}
+        {% if not protein.display_literature_evidence and not protein.display_document_evidence %}
+          <p class="muted">No external knowledge evidence was retrieved for this protein.</p>
+        {% endif %}
+      </div>
+    </details>
+
+    <details class="accordion-card full-width">
+      <summary>Citations</summary>
+      {% if protein.citations %}
+        <ul class="citation-list">
+          {% for citation in protein.citations %}
+            <li>
+              <a href="{{ citation.url }}" target="_blank" rel="noreferrer">{{ citation.title }}</a>
+              {% if citation.snippet %}<p class="muted">{{ citation.snippet }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">No citations were captured for this result.</p>
+      {% endif %}
+    </details>
+  </section>
+{% endblock %}

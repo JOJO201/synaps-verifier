@@ -1,0 +1,255 @@
+<div data-job-live-status="{{ job.status }}">
+  <div class="stats">
+    <div class="stat">
+      <span class="label">Progress</span>
+      <strong>{{ job.progress_current }}/{{ job.progress_total }}</strong>
+      <div class="progress-shell">
+        {% set total = job.progress_total if job.progress_total else 1 %}
+        {% set pct = ((job.progress_current / total) * 100) if total else 0 %}
+        <div class="progress-bar" style="width: {{ '%.1f'|format(pct) }}%;"></div>
+      </div>
+    </div>
+    <div class="stat">
+      <span class="label">Verifier</span>
+      <strong>{{ job.verifier_mode }}</strong>
+    </div>
+    <div class="stat">
+      <span class="label">Current protein</span>
+      <strong>{{ job.current_protein_id or "Waiting..." }}</strong>
+    </div>
+    <div class="stat">
+      <span class="label">Last updated</span>
+      <strong>{{ job.updated_at or "n/a" }}</strong>
+    </div>
+  </div>
+
+  <div class="stats priority-stats">
+    <div class="stat highlight-stat">
+      <span class="label">Curation split</span>
+      <strong>{{ job_metrics.seal }} SEAL / {{ job_metrics.review }} REVIEW</strong>
+      <p class="muted small-note">{{ job_metrics.reject }} REJECT</p>
+    </div>
+    <div class="stat highlight-stat">
+      <span class="label">EC outputs</span>
+      <strong>{{ job_metrics.sealed_ec }} sealed / {{ job_metrics.candidate_ec }} candidate</strong>
+      <p class="muted small-note">{{ job_metrics.family_level_function }} family-level, {{ job_metrics.no_reliable_enzyme_call }} no-call</p>
+    </div>
+    <div class="stat highlight-stat">
+      <span class="label">Follow-up triggered</span>
+      <strong>{{ job_metrics.followup_triggered }}/{{ job_metrics.completed }}</strong>
+      <p class="muted small-note">Only REVIEW/conflict cases enter the loop.</p>
+    </div>
+    <div class="stat highlight-stat">
+      <span class="label">REVIEW → SEAL</span>
+      <strong>{{ job_metrics.review_to_seal }}</strong>
+      <p class="muted small-note">Follow-up lift.</p>
+    </div>
+  </div>
+
+  <details class="accordion-card full-width low-priority-details">
+    <summary>More run metrics and Needs review status</summary>
+    <div class="stats compact-stats">
+      <div class="stat">
+        <span class="label">Local reruns</span>
+        <strong>B {{ job_metrics.blast_reruns }} / T {{ job_metrics.trembl_reruns }} / D {{ job_metrics.diamond_reruns }} / F {{ job_metrics.foldseek_reruns }}</strong>
+        <p class="muted small-note">Kofam {{ job_metrics.kofamscan_scans }} · Folddisco {{ job_metrics.folddisco_reruns }} · domain {{ job_metrics.domain_scans }}</p>
+      </div>
+      <div class="stat">
+        <span class="label">Avg rerun time</span>
+        <strong>B {{ job_metrics.avg_blast_seconds }}s / D {{ job_metrics.avg_diamond_seconds }}s / F {{ job_metrics.avg_foldseek_seconds }}s</strong>
+        <p class="muted small-note">T {{ job_metrics.avg_trembl_seconds }}s · Kofam {{ job_metrics.avg_kofamscan_seconds }}s · Folddisco {{ job_metrics.avg_folddisco_seconds }}s · total {{ job_metrics.total_rerun_seconds }}s</p>
+      </div>
+      <div class="stat">
+        <span class="label">Remaining runtime estimate</span>
+        <strong>{{ job_metrics.estimated_remaining_rerun_seconds }}s</strong>
+        <p class="muted small-note">{{ job_metrics.remaining }} protein(s) remaining, local rerun only</p>
+      </div>
+      <div class="stat">
+        <span class="label">Workflow routing</span>
+        <strong>{{ job_metrics.fast_gate_outputs }} fast-gated / {{ job_metrics.llm_adjudications }} LLM</strong>
+        <p class="muted small-note">{{ job_metrics.external_retrievals }} external evidence retrieval(s)</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion-card full-width benchmark-panel low-priority-details">
+    <summary>Benchmark / measurable improvement</summary>
+    <div class="section-heading-row">
+      <div>
+        <h2>Measurable Improvement Summary</h2>
+        <p class="muted">Raw SYNAPS candidates compared with verifier output and follow-up lift.</p>
+      </div>
+      <div class="row">
+        <a class="button secondary" href="/jobs/{{ job.id }}/benchmark">Open Summary Page</a>
+        <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=benchmark">Download Benchmark TSV</a>
+        <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=expert">Download Expert Comparison TSV</a>
+      </div>
+    </div>
+    <div class="stats compact-stats">
+      <div class="stat">
+        <span class="label">Raw SYNAPS full EC</span>
+        <strong>{{ benchmark_metrics.raw_with_full_ec }}/{{ benchmark_metrics.total }}</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Verifier full EC</span>
+        <strong>{{ benchmark_metrics.verifier_full_ec }}/{{ benchmark_metrics.total }}</strong>
+        <p class="muted small-note">{{ benchmark_metrics.full_ec_rate }}% of completed proteins</p>
+      </div>
+      <div class="stat">
+        <span class="label">Sealed full EC</span>
+        <strong>{{ benchmark_metrics.sealed_full_ec }}</strong>
+        <p class="muted small-note">{{ benchmark_metrics.sealed_rate }}% sealed</p>
+      </div>
+      <div class="stat">
+        <span class="label">Candidate full EC</span>
+        <strong>{{ benchmark_metrics.candidate_full_ec }}</strong>
+      </div>
+      <div class="stat">
+        <span class="label">REVIEW → SEAL</span>
+        <strong>{{ benchmark_metrics.review_to_seal }}</strong>
+        <p class="muted small-note">{{ benchmark_metrics.followup_lift_rate }}% of follow-up triggered</p>
+      </div>
+      <div class="stat">
+        <span class="label">No full EC → full EC</span>
+        <strong>{{ benchmark_metrics.raw_no_full_to_final_full }}</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Raw full EC still REVIEW</span>
+        <strong>{{ benchmark_metrics.raw_full_still_review }}</strong>
+      </div>
+      <div class="stat">
+        <span class="label">Follow-up added evidence</span>
+        <strong>{{ benchmark_metrics.followup_with_new_evidence }}</strong>
+      </div>
+    </div>
+  </details>
+
+  <div class="row job-actions">
+    {% if job.status in ["queued", "running"] %}
+      <form method="post" action="/jobs/{{ job.id }}/cancel" onsubmit="return confirm('Stop this job after the current protein finishes? Completed results will be kept.');">
+        <button class="danger-button" type="submit">Stop job</button>
+      </form>
+    {% elif job.status == "cancel_requested" %}
+      <button class="danger-button" type="button" disabled>Stop requested</button>
+    {% endif %}
+
+    {% if proteins or job.status in ["completed", "cancelled"] %}
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.html">
+        {% if job.status in ["queued", "running", "cancel_requested"] %}Export Current Static HTML{% else %}Download Static HTML{% endif %}
+      </a>
+    {% endif %}
+  </div>
+
+  {% if job.status == "completed" %}
+    <details class="accordion-card full-width low-priority-details">
+      <summary>Download exports</summary>
+    <div class="row">
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv">Download Overview TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=tool">Download Tool Analysis TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=literature">Download Literature TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=documents">Download Document TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=followup">Download Follow-up TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=reaction">Download Reaction TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=domain">Download Domain TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=benchmark">Download Benchmark TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=expert">Download Expert Comparison TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=gem">Download GEM TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.nextflow.json">Download Nextflow JSON</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.json">Download JSON</a>
+    </div>
+    </details>
+  {% elif job.status == "cancelled" and job.result_json_path %}
+    <details class="accordion-card full-width low-priority-details">
+      <summary>Download exports</summary>
+    <div class="row">
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv">Download Overview TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=tool">Download Tool Analysis TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=literature">Download Literature TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=documents">Download Document TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=followup">Download Follow-up TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=reaction">Download Reaction TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=domain">Download Domain TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=benchmark">Download Benchmark TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=expert">Download Expert Comparison TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.tsv?kind=gem">Download GEM TSV</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.nextflow.json">Download Nextflow JSON</a>
+      <a class="button secondary" href="/jobs/{{ job.id }}/export.json">Download JSON</a>
+    </div>
+    </details>
+  {% endif %}
+
+  {% if job.status == "failed" %}
+    <p>The job failed before a result set was written.</p>
+  {% else %}
+    {% if job.status in ["queued", "running"] %}
+      <p class="muted">The job is still running. Completed proteins appear below automatically.</p>
+    {% elif job.status == "cancel_requested" %}
+      <p class="muted">Stop has been requested. The current protein will finish, then partial results will be saved.</p>
+    {% elif job.status == "cancelled" %}
+      <p class="muted">This job was stopped early. The table shows the completed proteins that were saved before stopping.</p>
+    {% endif %}
+
+    {% if proteins %}
+      <table class="showcase-table">
+        <thead>
+          <tr>
+            <th>Protein</th>
+            <th>Decision</th>
+            <th>Primary EC / candidates</th>
+            <th>Follow-up</th>
+            <th>Confidence</th>
+            <th>Decision summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for protein in proteins %}
+            <tr class="{% if job.current_protein_id == protein.protein_id %}row-live-current{% endif %}">
+              <td><a href="/jobs/{{ job.id }}/proteins/{{ protein.protein_id }}">{{ protein.protein_id }}</a></td>
+              <td>
+                <span class="status-chip curation-{{ (protein.display_curation_decision or protein.curation_decision or 'REVIEW')|lower }}">
+                  {{ protein.display_curation_decision or protein.curation_decision or "REVIEW" }}
+                </span>
+                {% set display_status = protein.display_biological_call_status or protein.biological_call_status %}
+                <p class="muted small-note">
+                  {% if display_status == "sealed" %}Sealed annotation
+                  {% elif display_status == "candidate_proposed" %}Candidate proposed
+                  {% elif display_status == "rejected" %}Rejected candidate
+                  {% elif display_status == "no_call" %}No-call
+                  {% else %}{{ protein.status }}{% endif %}
+                  · {{ protein.evidence_tier or "insufficient" }}
+                </p>
+              </td>
+              <td>
+                <strong>{{ protein.display_final_call or protein.final_call }}</strong>
+                <p class="muted small-note">{{ protein.display_final_call_type or protein.final_call_type }}</p>
+                {% if protein.specific_ec_candidates %}
+                  <p class="muted small-note">Candidate ECs:
+                    {{ protein.specific_ec_candidates[:3] | map(attribute="ec_id") | join(", ") }}
+                  </p>
+                {% endif %}
+              </td>
+              <td>
+                {% if protein.followup_triggered %}
+                  <strong>{{ protein.followup_decision_change }}</strong>
+                  <p class="muted small-note">{{ protein.followup_action_count }} action(s), {{ protein.followup_evidence_count }} evidence item(s)</p>
+                  {% if protein.followup_no_improvement_reasons %}
+                    <p class="muted small-note">Why: {{ protein.followup_no_improvement_reasons[0] }}</p>
+                  {% endif %}
+                {% else %}
+                  <span class="muted">not triggered</span>
+                {% endif %}
+              </td>
+              <td>{{ protein.confidence }}</td>
+              <td>{{ protein.display_decision_summary or protein.final_decision_summary or protein.overall_rationale }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elif job.status in ["queued", "running", "cancel_requested"] %}
+      <div class="empty-state">
+        <strong>No protein has finished yet.</strong>
+        <p class="muted">This page will fill in automatically as results are written.</p>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ job.name }} | SYNAPS Web Verifier{% endblock %}
+{% block content %}
+  <section class="panel">
+    <div class="row between">
+      <div>
+        <h1>{{ job.name }}</h1>
+        <p class="muted">Species: {{ job.species }} | Tools: {{ job.selected_tools | join(", ") }}</p>
+      </div>
+      <span class="status status-{{ job.status }}">{{ job.status }}</span>
+    </div>
+
+    {% if job.error_message %}
+      <div class="alert">{{ job.error_message }}</div>
+    {% endif %}
+
+    <div id="job-live-region" data-job-live-status="{{ job.status }}">
+      {% include "job_live.html" %}
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const region = document.getElementById("job-live-region");
+      if (!region) return;
+
+      let timer = null;
+
+      async function refreshRegion() {
+        const status = region.dataset.jobLiveStatus;
+        if (!["queued", "running", "cancel_requested"].includes(status)) {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          return;
+        }
+
+        try {
+          const response = await fetch(`/jobs/{{ job.id }}/live`, {
+            headers: { "X-Requested-With": "fetch" }
+          });
+          if (!response.ok) return;
+          const html = await response.text();
+          region.innerHTML = html;
+          const liveRoot = region.querySelector("[data-job-live-status]");
+          if (liveRoot) {
+            region.dataset.jobLiveStatus = liveRoot.dataset.jobLiveStatus || region.dataset.jobLiveStatus;
+          }
+          if (!["queued", "running", "cancel_requested"].includes(region.dataset.jobLiveStatus) && timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        } catch (_err) {
+          // Keep the last known UI state if polling fails.
+        }
+      }
+
+      if (["queued", "running", "cancel_requested"].includes(region.dataset.jobLiveStatus)) {
+        timer = setInterval(refreshRegion, 2000);
+      }
+    })();
+  </script>
+{% endblock %}

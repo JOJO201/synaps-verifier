@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Benchmark Summary | SYNAPS Web Verifier{% endblock %}
+{% block content %}
+  <section class="showcase-page">
+    <div class="protein-hero">
+      <div>
+        <a class="back-link" href="/jobs/{{ job.id }}">Back to job</a>
+        <p class="eyebrow">Measurable improvement</p>
+        <h1>Benchmark Summary</h1>
+        <p class="hero-summary">
+          This page compares raw SYNAPS functional candidates with verifier outputs,
+          sealed annotations, and follow-up loop improvements.
+        </p>
+      </div>
+      <div class="decision-card curation-review">
+        <span class="decision-label">Completed proteins</span>
+        <strong>{{ benchmark_metrics.total }}</strong>
+        <span>{{ job.name }}</span>
+      </div>
+    </div>
+
+    <div class="stats benchmark-grid">
+      <div class="stat"><span class="label">Raw SYNAPS full EC</span><strong>{{ benchmark_metrics.raw_with_full_ec }}</strong></div>
+      <div class="stat"><span class="label">Raw partial/broad</span><strong>{{ benchmark_metrics.raw_with_partial_or_broad }}</strong></div>
+      <div class="stat"><span class="label">Verifier full EC</span><strong>{{ benchmark_metrics.verifier_full_ec }}</strong></div>
+      <div class="stat"><span class="label">Sealed full EC</span><strong>{{ benchmark_metrics.sealed_full_ec }}</strong></div>
+      <div class="stat"><span class="label">Candidate full EC</span><strong>{{ benchmark_metrics.candidate_full_ec }}</strong></div>
+      <div class="stat"><span class="label">REVIEW → SEAL</span><strong>{{ benchmark_metrics.review_to_seal }}</strong></div>
+      <div class="stat"><span class="label">No full EC → full EC</span><strong>{{ benchmark_metrics.raw_no_full_to_final_full }}</strong></div>
+      <div class="stat"><span class="label">Raw full EC still REVIEW</span><strong>{{ benchmark_metrics.raw_full_still_review }}</strong></div>
+      <div class="stat"><span class="label">Expert compared</span><strong>{{ expert_metrics.expert_compared_proteins }}</strong></div>
+      <div class="stat"><span class="label">Expert match rate</span><strong>{{ expert_metrics.expert_match_rate_percent }}%</strong></div>
+      <div class="stat"><span class="label">False upgrades</span><strong>{{ expert_metrics.expert_false_upgrades }}</strong></div>
+    </div>
+
+    <div class="panel clean-panel">
+      <h2>Interpretation</h2>
+      <p>
+        Raw SYNAPS measures whether the selected tools proposed any full EC candidate.
+        Verifier full EC measures whether the final displayed result is a concrete four-part EC.
+        SEAL is stricter: it requires the biological curation gates to pass.
+      </p>
+      <p>
+        The most important lift metric is <strong>REVIEW → SEAL</strong>, which shows how many proteins
+        improved after local follow-up evidence was added and verified again.
+      </p>
+    </div>
+
+    <div class="panel clean-panel table-panel">
+      <h2>REVIEW Reason Breakdown</h2>
+      <p class="muted">
+        These categories explain why outputs remain REVIEW and which follow-up actions should be prioritised.
+      </p>
+      <table class="compact-table">
+        <thead>
+          <tr><th>Reason</th><th>Proteins</th><th>Typical next action</th></tr>
+        </thead>
+        <tbody>
+          {% if review_reason_counts %}
+            {% for item in review_reason_counts %}
+              <tr>
+                <td>{{ item.label }}</td>
+                <td>{{ item.count }}</td>
+                <td>
+                  {% if "homology" in item.label %}
+                    Expand BLAST against curated / TrEMBL references.
+                  {% elif "structure" in item.label %}
+                    Add or rerun Foldseek with an available structure.
+                  {% elif "reaction" in item.label %}
+                    Check EC/Rhea/BRENDA reaction, substrate, and cofactor support.
+                  {% elif "domain" in item.label or "active" in item.label %}
+                    Run InterProScan, Pfam, PROSITE, or active-site motif checks.
+                  {% elif "model" in item.label %}
+                    Treat ML/PLM output as a candidate only; seek independent evidence.
+                  {% else %}
+                    Use targeted evidence retrieval and rerun verification.
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="3">No REVIEW reason categories recorded.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel clean-panel table-panel">
+      <h2>Expert Comparison</h2>
+      <p class="muted">
+        Upload Helen's manual TSV/CSV on job creation to turn this into a quantitative benchmark.
+        If no expert reference is provided, the comparison is reported as no-reference rather than guessed.
+      </p>
+      <div class="stats benchmark-grid">
+        <div class="stat"><span class="label">Reference provided</span><strong>{{ expert_metrics.expert_reference_provided }}</strong></div>
+        <div class="stat"><span class="label">Reference rows</span><strong>{{ expert_metrics.expert_reference_total }}</strong></div>
+        <div class="stat"><span class="label">Compared proteins</span><strong>{{ expert_metrics.expert_compared_proteins }}</strong></div>
+        <div class="stat"><span class="label">Matches</span><strong>{{ expert_metrics.expert_matches }}</strong></div>
+        <div class="stat"><span class="label">Mismatches</span><strong>{{ expert_metrics.expert_mismatches }}</strong></div>
+        <div class="stat"><span class="label">False upgrades</span><strong>{{ expert_metrics.expert_false_upgrades }}</strong></div>
+      </div>
+    </div>
+
+    <div class="panel clean-panel table-panel">
+      <h2>Representative Cases</h2>
+      <table class="compact-table">
+        <thead>
+          <tr><th>Case type</th><th>Protein</th><th>Decision</th><th>Result</th><th>Why useful</th></tr>
+        </thead>
+        <tbody>
+          {% if representative_cases %}
+            {% for case in representative_cases %}
+              <tr>
+                <td>{{ case.case_type }}</td>
+                <td><a href="/jobs/{{ job.id }}/proteins/{{ case.protein_id }}">{{ case.protein_id }}</a></td>
+                <td>{{ case.decision }}</td>
+                <td>{{ case.result }}</td>
+                <td>{{ case.reason }}</td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr><td colspan="5">No representative cases available yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel clean-panel table-panel">
+      <h2>Protein-Level Changes</h2>
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>Protein</th>
+            <th>Raw full EC?</th>
+            <th>Initial decision</th>
+            <th>Final decision</th>
+            <th>Final result</th>
+            <th>Follow-up change</th>
+            <th>Output class</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for protein in proteins %}
+            <tr>
+              <td><a href="/jobs/{{ job.id }}/proteins/{{ protein.protein_id }}">{{ protein.protein_id }}</a></td>
+              <td>{% if protein.full_ec_candidates %}yes{% else %}no{% endif %}</td>
+              <td>{{ protein.initial_curation_decision or protein.curation_decision }}</td>
+              <td>{{ protein.display_curation_decision or protein.curation_decision }}</td>
+              <td>{{ protein.display_final_call or protein.final_call }}</td>
+              <td>{{ protein.followup_decision_change or "not_triggered" }}</td>
+              <td>{{ protein.annotation_output_label or protein.annotation_output_class }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,205 @@
+sequence_name	predicted_label	confidence	description
+
+cbj52042_1	Pfam:PF02622	1.0	Uncharacterized ACR; COG1678
+spc06240_1	Pfam:CL0028	0.8	AB_hydrolase
+wwq29737_1	Pfam:CL0257	0.75	Acetyltrans
+gam14417_1	Pfam:CL0039	1.0	HUP
+cdg20170_1	Pfam:PF01867	1.0	CRISPR associated protein Cas1
+cbj49630_2	Pfam:CL0039	1.0	HUP
+cbj49630_2	Pfam:PF01171	1.0	PP-loop family
+spc06240_1	EC:3.-.-.-	0.58	Hydrolases.
+wwq29737_1	EC:2.-.-.-	0.58	Transferases.
+wwq29737_1	EC:2.3.1.-	0.6	Transferring groups other than amino-acyl groups.
+gam14417_1	EC:6.-.-.-	0.72	Ligases.
+gam14417_1	EC:6.3.-.-	0.8	Forming carbon-nitrogen bonds.
+cdg20170_1	EC:3.-.-.-	1.0	Hydrolases.
+cdg20170_1	EC:3.1.-.-	1.0	Acting on ester bonds.
+cbj49630_2	EC:6.-.-.-	0.8	Ligases.
+cbj49630_2	EC:6.3.-.-	0.8	Forming carbon-nitrogen bonds.
+caq70368_1	GO:0044464	1.0	cell part
+caq70368_1	GO:0005575	1.0	cellular_component
+caq70368_1	GO:0016020	1.0	membrane
+caq70368_1	GO:0044425	1.0	membrane part
+caq70368_1	GO:0005886	1.0	plasma membrane
+caq70368_1	GO:0016021	0.96	integral component of membrane
+caq70368_1	GO:0031224	0.89	intrinsic component of membrane
+caq70368_1	GO:0008150	0.82	biological_process
+caq70368_1	GO:0003674	0.79	molecular_function
+spc06240_1	GO:0003824	0.76	catalytic activity
+spc06240_1	GO:0008150	0.58	biological_process
+wwq29737_1	GO:0008150	0.74	biological_process
+wwq29737_1	GO:0009987	0.7	cellular process
+spl91573_1	GO:0003674	1.0	molecular_function
+spl91573_1	GO:0003824	0.8	catalytic activity
+spl91573_1	GO:0008150	0.71	biological_process
+spl91573_1	GO:0005488	0.54	binding
+cai3049651_1	GO:0003674	1.0	molecular_function
+cai3049651_1	GO:0003824	0.98	catalytic activity
+cai3049651_1	GO:0008150	0.81	biological_process
+cai3049651_1	GO:0005488	0.67	binding
+cai3049651_1	GO:0008152	0.65	metabolic process
+cai3049651_1	GO:0016491	0.65	oxidoreductase activity
+cai3066316_1	GO:0003674	1.0	molecular_function
+cai3066316_1	GO:0003824	0.98	catalytic activity
+cai3066316_1	GO:0008150	0.81	biological_process
+cai3066316_1	GO:0005488	0.67	binding
+cai3066316_1	GO:0008152	0.65	metabolic process
+cai3066316_1	GO:0016491	0.65	oxidoreductase activity
+gam14417_1	GO:0003824	1.0	catalytic activity
+gam14417_1	GO:0043167	1.0	ion binding
+gam14417_1	GO:0003674	1.0	molecular_function
+gam14417_1	GO:1901265	0.99	nucleoside phosphate binding
+gam14417_1	GO:0000166	0.99	nucleotide binding
+gam14417_1	GO:0005488	0.96	binding
+gam14417_1	GO:0097367	0.96	carbohydrate derivative binding
+gam14417_1	GO:0036094	0.93	small molecule binding
+gam14417_1	GO:0032553	0.9	ribonucleotide binding
+gam14417_1	GO:0032559	0.82	adenyl ribonucleotide binding
+gam14417_1	GO:0030554	0.81	adenyl nucleotide binding
+gam14417_1	GO:0043168	0.81	anion binding
+gam14417_1	GO:0032555	0.81	purine ribonucleotide binding
+gam14417_1	GO:0005524	0.8	ATP binding
+gam14417_1	GO:1901363	0.8	heterocyclic compound binding
+gam14417_1	GO:0097159	0.8	organic cyclic compound binding
+gam14417_1	GO:0017076	0.8	purine nucleotide binding
+gam14417_1	GO:0035639	0.8	purine ribonucleoside triphosphate binding
+gam14417_1	GO:0016740	0.79	transferase activity
+gam14417_1	GO:0008144	0.78	drug binding
+gam14417_1	GO:0009058	0.68	biosynthetic process
+gam14417_1	GO:0008150	0.64	biological_process
+gam14417_1	GO:0044249	0.64	cellular biosynthetic process
+gam14417_1	GO:0034641	0.61	cellular nitrogen compound metabolic process
+gam14417_1	GO:0044237	0.6	cellular metabolic process
+gam14417_1	GO:0009987	0.6	cellular process
+gam14417_1	GO:0016772	0.6	transferase activity, transferring phosphorus-containing groups
+gam14417_1	GO:0046483	0.58	heterocycle metabolic process
+gam14417_1	GO:0008152	0.57	metabolic process
+gam14417_1	GO:0044271	0.55	cellular nitrogen compound biosynthetic process
+cdg20170_1	GO:0006259	1.0	DNA metabolic process
+cdg20170_1	GO:0005488	1.0	binding
+cdg20170_1	GO:0008150	1.0	biological_process
+cdg20170_1	GO:0003824	1.0	catalytic activity
+cdg20170_1	GO:0043169	1.0	cation binding
+cdg20170_1	GO:0044237	1.0	cellular metabolic process
+cdg20170_1	GO:0034641	1.0	cellular nitrogen compound metabolic process
+cdg20170_1	GO:0009987	1.0	cellular process
+cdg20170_1	GO:0006952	1.0	defense response
+cdg20170_1	GO:0004519	1.0	endonuclease activity
+cdg20170_1	GO:0046483	1.0	heterocycle metabolic process
+cdg20170_1	GO:0016787	1.0	hydrolase activity
+cdg20170_1	GO:0016788	1.0	hydrolase activity, acting on ester bonds
+cdg20170_1	GO:0043170	1.0	macromolecule metabolic process
+cdg20170_1	GO:0043571	1.0	maintenance of CRISPR repeat elements
+cdg20170_1	GO:0008152	1.0	metabolic process
+cdg20170_1	GO:0046872	1.0	metal ion binding
+cdg20170_1	GO:0003674	1.0	molecular_function
+cdg20170_1	GO:0051704	1.0	multi-organism process
+cdg20170_1	GO:0006807	1.0	nitrogen compound metabolic process
+cdg20170_1	GO:0003676	1.0	nucleic acid binding
+cdg20170_1	GO:0006139	1.0	nucleobase-containing compound metabolic process
+cdg20170_1	GO:0071704	1.0	organic substance metabolic process
+cdg20170_1	GO:0044238	1.0	primary metabolic process
+cdg20170_1	GO:0044260	0.99	cellular macromolecule metabolic process
+cdg20170_1	GO:0098542	0.99	defense response to other organism
+cdg20170_1	GO:0043167	0.99	ion binding
+cdg20170_1	GO:0004518	0.99	nuclease activity
+cdg20170_1	GO:0009607	0.99	response to biotic stimulus
+cdg20170_1	GO:0051707	0.99	response to other organism
+cdg20170_1	GO:0003677	0.98	DNA binding
+cdg20170_1	GO:0051276	0.98	chromosome organization
+cdg20170_1	GO:0002252	0.98	immune effector process
+cdg20170_1	GO:0043570	0.97	maintenance of DNA repeat elements
+cdg20170_1	GO:0043207	0.97	response to external biotic stimulus
+cdg20170_1	GO:0051607	0.96	defense response to virus
+cdg20170_1	GO:0016043	0.94	cellular component organization
+cdg20170_1	GO:0097159	0.94	organic cyclic compound binding
+cdg20170_1	GO:0140097	0.93	catalytic activity, acting on DNA
+cdg20170_1	GO:0071840	0.93	cellular component organization or biogenesis
+cdg20170_1	GO:1901363	0.93	heterocyclic compound binding
+cdg20170_1	GO:0009605	0.93	response to external stimulus
+cdg20170_1	GO:1901360	0.92	organic cyclic compound metabolic process
+cdg20170_1	GO:0090304	0.9	nucleic acid metabolic process
+cdg20170_1	GO:0002376	0.89	immune system process
+cdg20170_1	GO:0006725	0.88	cellular aromatic compound metabolic process
+cdg20170_1	GO:0004520	0.85	endodeoxyribonuclease activity
+cdg20170_1	GO:0006996	0.84	organelle organization
+cdg20170_1	GO:0006950	0.84	response to stress
+cdg20170_1	GO:0004536	0.81	deoxyribonuclease activity
+cdg20170_1	GO:0050896	0.81	response to stimulus
+cdg20170_1	GO:0016893	0.77	endonuclease activity, active with either ribo- or deoxyribonucleic acids and producing 5'-phosphomonoesters
+cdg20170_1	GO:0009615	0.71	response to virus
+cbj50628_1	GO:0008150	1.0	biological_process
+cbj50628_1	GO:0009987	0.99	cellular process
+cbj50628_1	GO:0003674	0.95	molecular_function
+cbj50628_1	GO:0005575	0.85	cellular_component
+cbj50628_1	GO:0044464	0.57	cell part
+cbj50628_1	GO:0044424	0.55	intracellular part
+cbj50628_1	GO:0005488	0.51	binding
+cbj50106_1	GO:0003674	0.66	molecular_function
+cbj49630_2	GO:0008150	1.0	biological_process
+cbj49630_2	GO:0003824	1.0	catalytic activity
+cbj49630_2	GO:0044237	1.0	cellular metabolic process
+cbj49630_2	GO:1901363	1.0	heterocyclic compound binding
+cbj49630_2	GO:0003674	1.0	molecular_function
+cbj49630_2	GO:0097159	1.0	organic cyclic compound binding
+cbj49630_2	GO:0009987	0.99	cellular process
+cbj49630_2	GO:0008152	0.99	metabolic process
+cbj49630_2	GO:0043170	0.98	macromolecule metabolic process
+cbj49630_2	GO:0043412	0.97	macromolecule modification
+cbj49630_2	GO:0008033	0.97	tRNA processing
+cbj49630_2	GO:0006396	0.95	RNA processing
+cbj49630_2	GO:0006139	0.94	nucleobase-containing compound metabolic process
+cbj49630_2	GO:0044238	0.93	primary metabolic process
+cbj49630_2	GO:0043167	0.92	ion binding
+cbj49630_2	GO:0006807	0.91	nitrogen compound metabolic process
+cbj49630_2	GO:0005488	0.89	binding
+cbj49630_2	GO:0034470	0.83	ncRNA processing
+cbj49630_2	GO:0006399	0.83	tRNA metabolic process
+cbj49630_2	GO:0006400	0.81	tRNA modification
+cbj49630_2	GO:1901265	0.8	nucleoside phosphate binding
+cbj49630_2	GO:0000166	0.8	nucleotide binding
+cbj49630_2	GO:0071704	0.8	organic substance metabolic process
+cbj49630_2	GO:0005524	0.78	ATP binding
+cbj49630_2	GO:0090304	0.75	nucleic acid metabolic process
+cbj49630_2	GO:0006725	0.69	cellular aromatic compound metabolic process
+cbj49630_2	GO:0008144	0.66	drug binding
+cbj49630_2	GO:0034660	0.65	ncRNA metabolic process
+cbj49630_2	GO:0046483	0.64	heterocycle metabolic process
+cbj49630_2	GO:0009451	0.62	RNA modification
+cbj49630_2	GO:0035639	0.62	purine ribonucleoside triphosphate binding
+cbj49630_2	GO:0036094	0.62	small molecule binding
+cbj49630_2	GO:0016070	0.61	RNA metabolic process
+cbj49630_2	GO:0016874	0.59	ligase activity
+cbj49630_2	GO:0043168	0.58	anion binding
+cbj49630_2	GO:0032553	0.55	ribonucleotide binding
+cbj49630_2	GO:1901360	0.52	organic cyclic compound metabolic process
+cbj49630_2	GO:0030554	0.51	adenyl nucleotide binding
+caq69721_1	GO:0003674	0.99	molecular_function
+caq69721_1	GO:0003824	0.97	catalytic activity
+caq69721_1	GO:0008150	0.52	biological_process
+caq69319_1	GO:0005575	1.0	cellular_component
+caq69319_1	GO:0016021	1.0	integral component of membrane
+caq69319_1	GO:0031224	1.0	intrinsic component of membrane
+caq69319_1	GO:0044425	1.0	membrane part
+caq69319_1	GO:0044464	0.89	cell part
+caq69319_1	GO:0003674	0.79	molecular_function
+caq69319_1	GO:0051179	0.76	localization
+caq69319_1	GO:0016020	0.76	membrane
+caq69319_1	GO:0005886	0.69	plasma membrane
+caq69319_1	GO:0006810	0.67	transport
+caq69319_1	GO:0051234	0.63	establishment of localization
+caq69319_1	GO:0008150	0.57	biological_process
+caq68916_1	GO:0003674	0.8	molecular_function
+caq68916_1	GO:0009987	0.77	cellular process
+caq68916_1	GO:0008150	0.76	biological_process
+caq68916_1	GO:0005488	0.7	binding
+caq68916_1	GO:0005575	0.62	cellular_component
+caq68916_1	GO:0003677	0.51	DNA binding
+wjn58646_1	GO:0005488	0.68	binding
+wjn58646_1	GO:0003674	0.65	molecular_function
+wjn58646_1	GO:0008150	0.55	biological_process
+gbc56509_1	GO:0003674	0.83	molecular_function
+gbc56509_1	GO:0003824	0.65	catalytic activity
+gbc56509_1	GO:0008150	0.63	biological_process
+cah9417562_1	GO:0044424	0.55	intracellular part
+
